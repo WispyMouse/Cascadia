@@ -75,9 +75,9 @@
             profile.AssignSpriteWhenReady(this.playerSpriteDisplay);
         }
 
-        public void ToggleHumanAI()
+        public void SetHumanOrAI(bool isAI = true)
         {
-            bool toggleAI = !this.ShowingProfile.IsAI;
+            bool toggleAI = isAI;
 
             if (toggleAI)
             {
@@ -110,7 +110,7 @@
             if (this.ShowingProfile.IsAI)
             {
                 this.aICoreLabel.gameObject.SetActive(true);
-                this.aICoreLabel.text = this.ShowingProfile.AICore.name;
+                this.aICoreLabel.text = $"BOT: {this.ShowingProfile.AICore.name}";
             }
             else
             {

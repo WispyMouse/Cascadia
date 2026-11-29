@@ -7,33 +7,42 @@
 
     public class SelectBoardScreen : MonoBehaviour
     {
-        public Slider WidthSlider;
-        public TMP_Text WidthValueLabel;
-
-        public Slider HeightSlider;
-        public TMP_Text HeightValueLabel;
-
-        public Slider StallSlider;
-        public TMP_Text StallValueLabel;
+        [Header("Internal Components")]
+        [SerializeReference]
+        private Slider widthSlider;
+        [SerializeReference]
+        private TMP_Text widthValueLabel;
+        [SerializeReference]
+        private Slider heightSlider;
+        [SerializeReference]
+        private TMP_Text heightValueLabel;
+        [SerializeReference]
+        private Slider stallSlider;
+        [SerializeReference]
+        private TMP_Text stallValueLabel;
+        [SerializeReference]
+        private DescriberGridPainter describerPainter;
 
         private void Start()
         {
-            this.WidthSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.Width);
-            this.WidthValueLabel.text = PersistentGameConfiguration.Singleton.Width.ToString();
-            this.HeightSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.Height);
-            this.HeightValueLabel.text = PersistentGameConfiguration.Singleton.Height.ToString();
-            this.StallSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.StallTurn);
-            this.StallValueLabel.text = this.DescribeStallTurnLogic(PersistentGameConfiguration.Singleton.StallTurn);
+            this.widthSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.Width);
+            this.widthValueLabel.text = PersistentGameConfiguration.Singleton.Width.ToString();
+            this.heightSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.Height);
+            this.heightValueLabel.text = PersistentGameConfiguration.Singleton.Height.ToString();
+            this.stallSlider.SetValueWithoutNotify(PersistentGameConfiguration.Singleton.StallTurn);
+            this.stallValueLabel.text = this.DescribeStallTurnLogic(PersistentGameConfiguration.Singleton.StallTurn);
+            this.describerPainter.Paint(PersistentGameConfiguration.Singleton.GameConfiguration);
         }
 
         public void UpdateFromSliders(int _)
         {
-            PersistentGameConfiguration.Singleton.UpdateWidth(Mathf.RoundToInt(this.WidthSlider.value));
-            this.WidthValueLabel.text = PersistentGameConfiguration.Singleton.Width.ToString();
-            PersistentGameConfiguration.Singleton.UpdateHeight(Mathf.RoundToInt(this.HeightSlider.value));
-            this.HeightValueLabel.text = PersistentGameConfiguration.Singleton.Height.ToString();
-            PersistentGameConfiguration.Singleton.UpdateStall(Mathf.RoundToInt(this.StallSlider.value));
-            this.StallValueLabel.text = this.DescribeStallTurnLogic(PersistentGameConfiguration.Singleton.StallTurn);
+            PersistentGameConfiguration.Singleton.UpdateWidth(Mathf.RoundToInt(this.widthSlider.value));
+            this.widthValueLabel.text = PersistentGameConfiguration.Singleton.Width.ToString();
+            PersistentGameConfiguration.Singleton.UpdateHeight(Mathf.RoundToInt(this.heightSlider.value));
+            this.heightValueLabel.text = PersistentGameConfiguration.Singleton.Height.ToString();
+            PersistentGameConfiguration.Singleton.UpdateStall(Mathf.RoundToInt(this.stallSlider.value));
+            this.stallValueLabel.text = this.DescribeStallTurnLogic(PersistentGameConfiguration.Singleton.StallTurn);
+            this.describerPainter.Paint(PersistentGameConfiguration.Singleton.GameConfiguration);
         }
 
         private string DescribeStallTurnLogic(int stallTurn)

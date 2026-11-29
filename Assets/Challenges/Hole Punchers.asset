@@ -22,6 +22,10 @@ MonoBehaviour:
   - {fileID: 7645860835654838890, guid: 520f96a42dcb0e94fb2be4fdd0cf384b, type: 3}
   - {fileID: 2390153700139384611, guid: 97e4cfd1f29fa6f4ba3edd938c494453, type: 3}
   - {fileID: -5744076067091556608, guid: c232180d2ee55ba48b41a3eb40f1a7db, type: 3}
+  AINames:
+  - Intermediate Green Fist
+  - Intermediate Brown Fist
+  - Clueless Dizzy
   Width: 5
   Height: 5
   StallTurn: 0

@@ -18,6 +18,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6c7f2627ff412084fa40009fa8559dc6, type: 2}
   AISprites:
   - {fileID: 8868729072188591806, guid: a156475207f16194fbed7e63941be2cc, type: 3}
+  AINames:
+  - Beginner Duck
   Width: 5
   Height: 5
   StallTurn: 0

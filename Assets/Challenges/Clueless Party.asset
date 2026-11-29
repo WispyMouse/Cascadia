@@ -26,6 +26,12 @@ MonoBehaviour:
   - {fileID: -2243670528772958142, guid: 95edd534148dcf04db516c0240d4ea92, type: 3}
   - {fileID: -6921130654863852129, guid: 39503ab8b90db084fb66923417804d48, type: 3}
   - {fileID: 6746774203354177421, guid: 7daeafd5288967742b1e8e4eb74c647c, type: 3}
+  AINames:
+  - Clueless Pizza
+  - Clueless Shortcake
+  - Clueless Lolipop
+  - Clueless Ice Cream
+  - Clueless Birthday Cake
   Width: 10
   Height: 10
   StallTurn: 4

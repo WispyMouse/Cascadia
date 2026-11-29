@@ -22,6 +22,10 @@ MonoBehaviour:
   - {fileID: -7735720686401416656, guid: 388f8d91a354b3c459ae66c72ad4d7e3, type: 3}
   - {fileID: -8371857490493741688, guid: 8b850a3a71c92e543a17f1baabc69c1b, type: 3}
   - {fileID: 1708576594435302664, guid: 15c928fabc720e54082da85473a8aac0, type: 3}
+  AINames:
+  - Defensive Tram
+  - Defensive Train
+  - Defensive Car
   Width: 10
   Height: 4
   StallTurn: 4

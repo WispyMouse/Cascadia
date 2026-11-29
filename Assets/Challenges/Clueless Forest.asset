@@ -26,6 +26,12 @@ MonoBehaviour:
   - {fileID: 7679083508794041174, guid: 20c1edd7fa130d44dbcbf74db1ed9654, type: 3}
   - {fileID: -2768315375425617515, guid: 09d7d27ad4d4dba48b22d5c7187002f0, type: 3}
   - {fileID: 5741908708451615163, guid: b589d8e5875e5b047b5ae3d06dfb5efc, type: 3}
+  AINames:
+  - Clueless Tree
+  - Clueless Sunflower
+  - Clueless Cactus
+  - Clueless Maple Leaf
+  - Interactive Sun
   Width: 7
   Height: 7
   StallTurn: 4

@@ -18,6 +18,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 705d14de934870d4fb0c437448a61f92, type: 2}
   AISprites:
   - {fileID: -1800316276872080443, guid: a1044160a5610a949ae3c85788875df4, type: 3}
+  AINames:
+  - Intermediate Toucan
   Width: 5
   Height: 5
   StallTurn: 0

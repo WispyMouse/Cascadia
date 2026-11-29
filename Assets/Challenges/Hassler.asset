@@ -20,6 +20,9 @@ MonoBehaviour:
   AISprites:
   - {fileID: -51924951195659840, guid: e7622955e4dba374cb6672f34321d765, type: 3}
   - {fileID: -8863779464223986014, guid: 0b46c9a1359bfa542ba65b1aa9fb345e, type: 3}
+  AINames:
+  - Construction Interactive
+  - Defensive Bicycle
   Width: 6
   Height: 6
   StallTurn: 3

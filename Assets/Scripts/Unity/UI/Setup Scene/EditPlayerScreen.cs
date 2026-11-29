@@ -111,6 +111,7 @@
             {
                 this.aICoreLabel.gameObject.SetActive(true);
                 this.aICoreLabel.text = $"BOT: {this.ShowingProfile.AICore.name}";
+                this.ShowingProfile.SetName(this.ShowingProfile.AICore.name);
             }
             else
             {

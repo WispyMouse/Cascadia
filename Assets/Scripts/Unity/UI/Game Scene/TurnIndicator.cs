@@ -29,7 +29,6 @@
             this.turnOrderText.text = $"Round {roundNumber}";
 
             PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(playerSide);
-            this.currentTurnImage.sprite = null;
             profile.AssignSpriteWhenReady(this.currentTurnImage);
         }
     }

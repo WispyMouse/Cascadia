@@ -56,7 +56,6 @@
             this.textOfPlayer.gameObject.SetActive(true);
             this.textOfPlayer.text = profile.PlayerName;
 
-            this.iconOfPlayer.sprite = null;
             profile.AssignSpriteWhenReady(this.iconOfPlayer);
             this.iconRepresenterBase.SetActive(true);
         }

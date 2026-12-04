@@ -15,10 +15,13 @@
 
     public class GameConductor : MonoBehaviour
     {
+        public delegate void OnGameRestartedDelegate(BoardState newBoard);
+
         [Header("Public Properties")]
         public bool GameConductorWarmedUp { get; private set; } = false;
+        public OnGameRestartedDelegate OnGameRestarted { get; set; }
 
-        [Header("Scene Mangaers")]
+        [Header("Scene Managers")]
         [SerializeReference]
         private Camera clickCamera;
         [SerializeReference]
@@ -30,21 +33,13 @@
         [SerializeReference]
         private ScoreBoard scoreBoard;
         [SerializeReference]
-        private TMP_Text winnerPanel;
-        [SerializeReference]
-        private TMP_Text winnerText;
-        [SerializeReference]
-        private WinnerAnimation winnerAnimation;
-        [SerializeReference]
-        private Image winnerIcon;
-        [SerializeReference]
         private GameObject noMoreMovesPanel;
         [SerializeReference]
         private CascadeBanner cascadeBanner;
         [SerializeReference]
         private StallBanner stallBanner;
         [SerializeReference]
-        private WinnerBannerIconShower winnerBannerIconShower;
+        private WinnerBannerShower winnerBannerIconShower;
         [SerializeReference]
         private GameObject rewindButtonHolder;
         [SerializeReference]
@@ -96,11 +91,9 @@
             this.solutionLineRenderers.Clear();
             this.connectionToRenderer.Clear();
 
-            this.winnerAnimation.gameObject.SetActive(false);
-            this.winnerPanel.transform.parent.gameObject.SetActive(false);
             this.rewindButtonHolder.SetActive(false);
             this.noMoreMovesPanel.SetActive(false);
-            this.winnerBannerIconShower.HideIcons();
+            this.winnerBannerIconShower.HideBanner();
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
             this.CurrentBoardState.BoardStateEvents.OnGameConclusion += async player => { await this.DeclarePlayerVictorious(player); };
@@ -114,8 +107,9 @@
             this.currentTurnPanel.ResetGame();
             this.cascadeBanner.ResetGame();
 
-            this.canAwardChallengeWin = true;
+            this.OnGameRestarted?.Invoke(this.CurrentBoardState);
 
+            this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
             this.turnOrderHolder.OnTurnStarted?.Invoke(this.CurrentBoardState.CurrentPlayerSide, this.CurrentBoardState.CurrentRound);
         }
@@ -188,11 +182,6 @@
         {
             if (winner == null)
             {
-                this.winnerAnimation.ToDisplay = null;
-                this.winnerPanel.gameObject.SetActive(false);
-                this.winnerText.gameObject.SetActive(false);
-                this.winnerBannerIconShower.HideIcons();
-
                 // If there are no more moves possible, the game is over! Tough luck, everyone.
                 this.noMoreMovesPanel.SetActive(true);
                 return;
@@ -200,17 +189,7 @@
 
             PlayerProfile player = PersistentGameConfiguration.Singleton.GetPlayerProfile(winner);
 
-            this.winnerIcon.sprite = null;
-            player.AssignSpriteWhenReady(this.winnerIcon);
-
-            string winnerName = player.PlayerName;
-            this.winnerAnimation.ToDisplay = player;
-            this.winnerAnimation.gameObject.SetActive(true);
-            this.winnerPanel.gameObject.SetActive(true);
-            this.winnerText.gameObject.SetActive(true);
-            this.winnerText.text = winnerName;
-
-            this.winnerBannerIconShower.ShowIcons(player);
+            this.winnerBannerIconShower.ShowPlayerVictoryBanner(player);
 
             this.scoreBoard.AddToScoreboard(player);
 
@@ -242,7 +221,7 @@
             // If this undid a win, we should remove the "recent wint" entry because this game has been undone
             if (this.CurrentBoardState.CurrentGameState == BoardState.GameStateEnum.End && this.CurrentBoardState.Winner != null)
             {
-                this.winnerBannerIconShower.HideIcons();
+                this.winnerBannerIconShower.HideBanner();
                 this.scoreBoard.RemoveRecentWin();
             }
 
@@ -281,8 +260,6 @@
 
             // Can't have a winner anymore; the game is no longer over, if it was
             this.noMoreMovesPanel.SetActive(false);
-            this.winnerAnimation.gameObject.SetActive(false);
-            this.winnerPanel.transform.parent.gameObject.SetActive(false);
 
             foreach (ICellRenderer curCell in this.PositionsToCells.Values)
             {

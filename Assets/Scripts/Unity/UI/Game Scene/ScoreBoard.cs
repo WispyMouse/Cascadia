@@ -30,7 +30,6 @@
             }
 
             Image newImage = Instantiate(this.WinnerIconImage, this.WinnerIconHolder);
-            newImage.sprite = null;
             winner.AssignSpriteWhenReady(newImage);
         }
 

@@ -1,24 +1,53 @@
 ﻿namespace Cascadia.Unity.UI.GameScene
 {
-    using UnityEngine;
     using System.Collections.Generic;
+    using Cascadia.DataStructures;
+    using UnityEngine;
 
     public class WinnerAnimation : MonoBehaviour
     {
         public PlayerProfile ToDisplay;
 
-        private List<WinnerAnimationItem> winnerAnimations { get; set; } = new();
+        [Header("Scene Managers")]
         [SerializeReference]
-        private WinnerAnimationItem winnerAnimationItemPF;
+        private GameConductor gameConductor;
 
+        [Header("Internal Components")]
+        [SerializeReference]
+        private GameObject animationParent;
+
+        [Header("Private Fields")]
         [SerializeField]
         private float distanceOut = 100f;
-
         [SerializeField]
         private int amount = 0;
 
-        private void OnEnable()
+        [Header("Prefabs")]
+        [SerializeReference]
+        private WinnerAnimationItem winnerAnimationItemPF;
+
+        [Header("Private Properties")]
+        private List<WinnerAnimationItem> winnerAnimations { get; set; } = new();
+
+        private void Awake()
         {
+            this.animationParent.SetActive(false);
+            this.gameConductor.OnGameRestarted += this.OnBoardStateReset;
+        }
+
+        public void OnBoardStateReset(BoardState newBoardState)
+        {
+            this.animationParent.SetActive(false);
+            newBoardState.BoardStateEvents.OnGameConclusion += this.DeclareWinner;
+            newBoardState.BoardStateEvents.OnMoveUndone += this.ClearWinner;
+        }
+
+        public void DeclareWinner(PlayerSide side)
+        {
+            this.animationParent.SetActive(true);
+
+            this.ToDisplay = PersistentGameConfiguration.Singleton.GetPlayerProfile(side);
+
             if (this.ToDisplay == null)
             {
                 Debug.LogError($"Set {nameof(this.ToDisplay)} before making enabled in order to display animation.", this);
@@ -27,20 +56,26 @@
 
             for (int ii = 0; ii < this.amount; ii++)
             {
-                WinnerAnimationItem newItem = Instantiate(this.winnerAnimationItemPF, this.transform);
-                newItem.GetComponent<RectTransform>().anchoredPosition = Random.insideUnitCircle * this.distanceOut;
-                this.ToDisplay.AssignSpriteWhenReady(newItem.Image);
-                this.winnerAnimations.Add(newItem);
+                WinnerAnimationItem current;
+
+                if (this.winnerAnimations.Count > ii)
+                {
+                    current = this.winnerAnimations[ii];
+                }
+                else
+                {
+                    current = Instantiate(this.winnerAnimationItemPF, this.animationParent.transform);
+                    this.winnerAnimations.Add(current);
+                }
+
+                current.GetComponent<RectTransform>().anchoredPosition = Random.insideUnitCircle * this.distanceOut;
+                this.ToDisplay.AssignSpriteWhenReady(current.Image);
             }
         }
 
-        private void OnDisable()
+        public void ClearWinner(MoveCommandConsequences _)
         {
-            for (int ii = 0; ii < this.winnerAnimations.Count; ii++)
-            {
-                GameObject.Destroy(this.winnerAnimations[ii].gameObject);
-            }
-            this.winnerAnimations.Clear();
+            this.animationParent.SetActive(false);
         }
     }
 }

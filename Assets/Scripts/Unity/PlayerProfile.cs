@@ -75,6 +75,7 @@
                 return;
             }
 
+            imageToApply.sprite = null;
             this.SpriteStatus = PlayerProfileSpriteStatus.Requested;
 
             this.pendingSpriteLoadActions.AddListener((newSprite, category) =>

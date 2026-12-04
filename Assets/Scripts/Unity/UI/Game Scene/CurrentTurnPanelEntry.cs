@@ -78,7 +78,6 @@
                 this.nameText.gameObject.SetActive(true);
             }
 
-            this.playerIcon.sprite = null;
             toRepresent.AssignSpriteWhenReady(this.PlayerIcon);
         }
 

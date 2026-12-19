@@ -6,20 +6,36 @@
 
     public class HintController : MonoBehaviour
     {
-        public GameConductor GameConductor;
-        public TurnOrderHolder TurnOrderHolder;
-        public GridPainter<GameCellRenderer> GridPainter;
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener gameListener;
 
+        [Header("Scene Managers")]
+        [SerializeReference]
+        private GridPainter<GameCellRenderer> gridPainter;
+        [SerializeReference]
+        private GameConductor gameConductor;
+
+        [Header("Public Properties")]
         private bool isOn { get; set; } = false;
 
-        public void Start() =>
-            // As it becomes a new player's turn, if hints are on, update them
-            // It doesn't become the new player's hints, but we may need to update the hints for the displaying player
-            this.TurnOrderHolder.OnTurnStarted += this.RefreshHints;
+        private void Awake()
+        {
+            this.HideHints();
+
+            this.gameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
+        }
+
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnPlayerStartTurn += this.RefreshHints;
+            events.OnGameConclusion += _ => this.HideHints();
+        }
 
         public void ShowHints(PlayerSide side)
         {
-            foreach (GameCellRenderer cell in this.GameConductor.PositionsToCells.Values)
+            // TODO HACK: Find better way to reference the drawn cells
+            foreach (GameCellRenderer cell in this.gameConductor.PositionsToCells.Values)
             {
                 cell.SetHint(0);
 
@@ -28,21 +44,21 @@
                     continue;
                 }
 
-                cell.SetHint(this.GameConductor.CurrentBoardState.GenerateConsequencesFromMoveCommand(new(side, cell.Coordinate)).ConnectionsMade.Count);
+                cell.SetHint(this.gameConductor.CurrentBoardState.GenerateConsequencesFromMoveCommand(new(side, cell.Coordinate)).ConnectionsMade.Count);
             }
             this.isOn = true;
         }
 
         public void HideHints()
         {
-            foreach (GameCellRenderer cell in this.GameConductor.PositionsToCells.Values)
+            foreach (GameCellRenderer cell in this.gameConductor.PositionsToCells.Values)
             {
                 cell.SetHint(0);
             }
             this.isOn = false;
         }
 
-        public void RefreshHints(PlayerSide side, int roundNumber)
+        public void RefreshHints(BoardState _, PlayerSide side, int __)
         {
             if (!this.isOn)
             {

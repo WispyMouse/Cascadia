@@ -5,8 +5,12 @@
     /// </summary>
     public class BoardStateEvents
     {
+        public delegate void OnGameStartDelegate(BoardState boardState);
+        public OnGameStartDelegate OnGameStart;
+
+        public delegate void PlayerSideTurnDelegate(BoardState boardState, PlayerSide turn, int roundNumber);
+        public PlayerSideTurnDelegate OnPlayerStartTurn;
         public delegate void PlayerSideDelegate(PlayerSide turn);
-        public PlayerSideDelegate OnPlayerStartTurn;
         public PlayerSideDelegate OnPlayerMadeMove;
 
         /// <summary>

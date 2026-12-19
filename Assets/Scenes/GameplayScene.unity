@@ -1133,7 +1133,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.ClickerHandler
   clickCamera: {fileID: 519420031}
   gameConductor: {fileID: 1339510086}
-  turnOrderHolder: {fileID: 1596149086}
 --- !u!1 &691043782
 GameObject:
   m_ObjectHideFlags: 0
@@ -2076,7 +2075,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 25.000002}
+  m_AnchoredPosition: {x: 0, y: 25}
   m_SizeDelta: {x: 0, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &907875804
@@ -2163,13 +2162,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ff9bf2c5cf87014faeffdba1d5a5839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TicTacCOSTCO.Unity.UI::TicTacCOSTCO.Unity.UI.StallBanner
-  StallBannerGO: {fileID: 2064193763}
-  Colorable: {fileID: 2064193765}
-  StallBannerText: {fileID: 710807095}
-  NeutralColor: {r: 1, g: 1, b: 1, a: 1}
-  AttentionColor: {r: 0.752, g: 0.15491197, b: 0.15491197, a: 1}
-  TimeForAttentionState: 3
-  AttentionStateLerpColorTimer:
+  stallBannerGO: {fileID: 964392233}
+  colorable: {fileID: 342207174}
+  stallBannerText: {fileID: 1029610777}
+  neutralColor: {r: 1, g: 1, b: 1, a: 1}
+  attentionColor: {r: 0.6901961, g: 0.25915185, b: 0.06666665, a: 1}
+  timeForAttentionState: 3
+  attentionStateLerpColorTimer:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -2202,8 +2201,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  GameConductor: {fileID: 1339510086}
-  TurnOrderHolder: {fileID: 1596149086}
+  boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
 --- !u!1 &921235168
 GameObject:
   m_ObjectHideFlags: 0
@@ -2926,8 +2924,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77afdbf6d2c865a48b1c955a2348680f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.GameScene.TurnIndicator
-  gameConductor: {fileID: 0}
-  turnOrderHolder: {fileID: 1596149086}
+  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
+  gameConductor: {fileID: 1339510086}
   turnOrderText: {fileID: 1270954498}
   currentTurnImage: {fileID: 1027393037}
 --- !u!1 &1064967519
@@ -4066,16 +4064,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameConductor
   clickCamera: {fileID: 519420031}
-  turnOrderHolder: {fileID: 1596149086}
   gridPainter: {fileID: 1894085269}
   currentTurnPanel: {fileID: 1075755431}
   scoreBoard: {fileID: 1655775203}
   noMoreMovesPanel: {fileID: 1107159041}
   cascadeBanner: {fileID: 907875804}
-  stallBanner: {fileID: 907875808}
   winnerBannerIconShower: {fileID: 907875807}
   rewindButtonHolder: {fileID: 1858393080}
   challengeBanner: {fileID: 487968484}
+  boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   lineRendererPF: {fileID: 8150672129194225867, guid: 5d608d5c55c05544b9687cafc4e5d28c, type: 3}
 --- !u!4 &1339510087
 Transform:
@@ -4121,9 +4118,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd50d05ee544cd45ba5f8e008a2a060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::HintController
-  GameConductor: {fileID: 1339510086}
-  TurnOrderHolder: {fileID: 1596149086}
-  GridPainter: {fileID: 0}
+  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
+  gridPainter: {fileID: 1894085269}
+  gameConductor: {fileID: 1339510086}
 --- !u!4 &1423148171
 Transform:
   m_ObjectHideFlags: 0
@@ -5117,51 +5114,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1587402629}
   m_CullTransparentMesh: 1
---- !u!1 &1596149085
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1596149087}
-  - component: {fileID: 1596149086}
-  m_Layer: 0
-  m_Name: Turn Order Holder
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1596149086
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1596149085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fc853ae4c1930148afe7ef9a5d94fea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TurnOrderHolder
-  gameConductor: {fileID: 1339510086}
---- !u!4 &1596149087
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1596149085}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1655775201
 GameObject:
   m_ObjectHideFlags: 0
@@ -5215,7 +5167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Scripts::ScoreBoard
   WinnerIconImage: {fileID: 3157633365079655653, guid: 60504c0ae6c97834da13a96e588f50c5, type: 3}
-  TurnOrderHolder: {fileID: 1596149086}
   WinnerIconHolder: {fileID: 1776188470}
 --- !u!114 &1655775204
 MonoBehaviour:
@@ -5518,8 +5469,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e95c110e951e714da6b69cc725eca6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIThinkerLoop
+  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   GameConductor: {fileID: 1339510086}
-  TurnOrderHolder: {fileID: 1596149086}
   TimeForAIToThinkBase: 0.25
   TimeForAIToThinkAdditionalSeconds:
     serializedVersion: 2
@@ -5642,7 +5593,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.CellHoverHandler
   hoverCamera: {fileID: 519420031}
   gameConductor: {fileID: 1339510086}
-  turnOrderHolder: {fileID: 1596149086}
 --- !u!4 &1834901127
 Transform:
   m_ObjectHideFlags: 0
@@ -6693,17 +6643,9 @@ PrefabInstance:
       value: Current Turn Panel
       objectReference: {fileID: 0}
     - target: {fileID: 7013128660471249217, guid: 988e68654bf759f4c85bb8993de5f31b, type: 3}
-      propertyPath: gameConductor
-      value: 
-      objectReference: {fileID: 1339510086}
-    - target: {fileID: 7013128660471249217, guid: 988e68654bf759f4c85bb8993de5f31b, type: 3}
       propertyPath: hintController
       value: 
       objectReference: {fileID: 1423148170}
-    - target: {fileID: 7013128660471249217, guid: 988e68654bf759f4c85bb8993de5f31b, type: 3}
-      propertyPath: turnOrderHolder
-      value: 
-      objectReference: {fileID: 1596149086}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6816,7 +6758,6 @@ SceneRoots:
   - {fileID: 691043786}
   - {fileID: 1569926139}
   - {fileID: 921235171}
-  - {fileID: 1596149087}
   - {fileID: 1339510087}
   - {fileID: 1828639810}
   - {fileID: 1423148171}

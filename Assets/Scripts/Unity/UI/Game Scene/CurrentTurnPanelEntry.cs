@@ -87,7 +87,7 @@
             this.cascadeLevelTextHolder.SetActive(false);
             this.isCurrentTurnIndicatorPanel.SetActive(false);
             this.isCurrentTurnIndicatorArrow.SetActive(false);
-            this.isNotTurnIndicator.SetActive(false);
+            this.isNotTurnIndicator.SetActive(true);
             this.knockoutPanel.SetActive(false);
         }
 

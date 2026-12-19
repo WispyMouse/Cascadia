@@ -47,6 +47,8 @@
 
         public IReadOnlyList<PlayerSide> PlayerOrder => this.playerOrder;
         private readonly List<PlayerSide> playerOrder = new();
+        public IReadOnlyList<PlayerSide> PlayerSides => this.playerSides;
+        private readonly List<PlayerSide> playerSides = new();
 
         private readonly Dictionary<Coordinate, PlayerSide> spotToSideOwnership;
 
@@ -60,6 +62,7 @@
         public PlayerSide CurrentPlayerSide => this.PlayerOrder[this.CurrentPlayerTurnIndex];
         public HashSet<PlayerSide> PlayerSidesStillInGame { get; private set; } = new HashSet<PlayerSide>();
         public int CurrentRound { get; private set; } = 1;
+        public int PlayerCount { get; private set; } = 0;
 
         private readonly Dictionary<Coordinate, List<CellsConnection>> acceptedSolutions;
 
@@ -104,6 +107,7 @@
             this.basedOnConfiguration = gameConfiguration;
             this.BoardStateEvents = new BoardStateEvents();
 
+            this.PlayerCount = gameConfiguration.PlayerCount;
             this.spotToSideOwnership = new Dictionary<Coordinate, PlayerSide>(this.BasedOnConfiguration.MaximumDimensions);
             foreach (Coordinate curPosition in this.basedOnConfiguration.AllCoordinates)
             {
@@ -137,6 +141,7 @@
         {
             this.BoardStateEvents = new BoardStateEvents();
 
+            this.PlayerCount = this.BasedOnConfiguration.PlayerCount;
             this.CurrentCascadeLevel = toDeepClone.CurrentCascadeLevel;
             this.CurrentPlayerTurnIndex = toDeepClone.CurrentPlayerTurnIndex;
             this.CurrentGameState = toDeepClone.CurrentGameState;
@@ -674,7 +679,7 @@
                 }
 
                 this.CurrentPlayerTurnIndex = nextProspectivePlayer;
-                this.BoardStateEvents.OnPlayerStartTurn?.Invoke(this.CurrentPlayerSide);
+                this.BoardStateEvents.OnPlayerStartTurn?.Invoke(this, this.CurrentPlayerSide, this.CurrentRound);
                 break;
             }
         }
@@ -691,7 +696,7 @@
             {
                 int realIndex = (ii + this.CurrentPlayerTurnIndex + this.BasedOnConfiguration.PlayerCount) % this.BasedOnConfiguration.PlayerCount;
 
-                PlayerSide newSide = new(ii, realIndex);
+                PlayerSide newSide = new(ii, realIndex, true);
                 this.playerOrder.Add(newSide);
                 this.PlayerSidesStillInGame.Add(newSide);
             }
@@ -714,7 +719,7 @@
                 int randomIndex = new Random().Next(remainingSides.Count);
                 int side = remainingSides[randomIndex];
                 remainingSides.RemoveAt(randomIndex);
-                PlayerSide newSide = new(orderIndex, side);
+                PlayerSide newSide = new(orderIndex, side, true);
                 this.playerOrder.Add(newSide);
                 orderIndex++;
                 this.PlayerSidesStillInGame.Add(newSide);

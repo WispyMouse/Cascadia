@@ -19,10 +19,13 @@
         /// </summary>
         public readonly int PlayerProfileIndex;
 
-        public PlayerSide(int turnOrderIndex, int playerProfileIndex)
+        public bool IsAI;
+
+        public PlayerSide(int turnOrderIndex, int playerProfileIndex, bool isAI)
         {
             this.TurnOrderIndex = turnOrderIndex;
             this.PlayerProfileIndex = playerProfileIndex;
+            this.IsAI = isAI;
         }
     }
 }

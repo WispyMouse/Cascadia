@@ -7,13 +7,15 @@
 
     public class TurnIndicator : MonoBehaviour
     {
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener gameListener;
+
         [Header("Scene Managers")]
         [SerializeReference]
         private GameConductor gameConductor;
 
         [Header("Internal Components")]
-        [SerializeReference]
-        private TurnOrderHolder turnOrderHolder;
         [SerializeReference]
         private TMP_Text turnOrderText;
         [SerializeReference]
@@ -21,10 +23,15 @@
 
         private void Awake()
         {
-            this.turnOrderHolder.OnTurnStarted += this.OnPlayerTurn;
+            this.gameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
         }
 
-        private void OnPlayerTurn(PlayerSide playerSide, int roundNumber)
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnPlayerStartTurn += this.OnPlayerTurn;
+        }
+
+        private void OnPlayerTurn(BoardState _, PlayerSide playerSide, int roundNumber)
         {
             this.turnOrderText.text = $"Round {roundNumber}";
 

@@ -8,8 +8,11 @@
 
     public class AIThinkerLoop : MonoBehaviour
     {
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener gameListener;
+
         public GameConductor GameConductor;
-        public TurnOrderHolder TurnOrderHolder;
 
         private Coroutine thinkingCoroutine { get; set; }
 
@@ -19,7 +22,12 @@
 
         private void Awake()
         {
-            this.TurnOrderHolder.OnTurnStarted += this.OnTurnStarted;
+            this.gameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
+        }
+
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnPlayerStartTurn += this.OnTurnStarted;
         }
 
         private void OnDisable()
@@ -30,7 +38,7 @@
             }
         }
 
-        private void OnTurnStarted(PlayerSide turn, int roundNumber)
+        private void OnTurnStarted(BoardState _, PlayerSide turn, int roundNumber)
         {
             if (this.thinkingCoroutine != null)
             {
@@ -48,12 +56,6 @@
                 return;
             }
 
-            // If the current player is human, do nothing
-            if (this.TurnOrderHolder.PlayerIsHuman(turn))
-            {
-                return;
-            }
-
             // If this side has been eliminated, skip them
             if (!this.GameConductor.CurrentBoardState.IsTurnOrderStillInGame(turn.TurnOrderIndex))
             {
@@ -62,6 +64,13 @@
 
             // If there are no possible moves, do nothing
             if (!this.GameConductor.CurrentBoardState.AnyEmptySpots())
+            {
+                return;
+            }
+
+            // If the current player is human, do nothing
+            // Everything below here is AI thinking
+            if (!turn.IsAI)
             {
                 return;
             }

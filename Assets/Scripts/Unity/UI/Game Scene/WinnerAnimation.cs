@@ -44,6 +44,12 @@
 
         public void DeclareWinner(PlayerSide side)
         {
+            // No one is a winner!
+            if (side == null)
+            {
+                return;
+            }
+
             this.animationParent.SetActive(true);
 
             this.ToDisplay = PersistentGameConfiguration.Singleton.GetPlayerProfile(side);

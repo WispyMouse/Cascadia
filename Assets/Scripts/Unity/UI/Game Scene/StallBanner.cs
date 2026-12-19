@@ -7,65 +7,83 @@
 
     public class StallBanner : MonoBehaviour
     {
-        public GameObject StallBannerGO;
-        public Image Colorable;
-        public TMP_Text StallBannerText;
+        [Header("Internal Components")]
+        [SerializeReference]
+        private GameObject stallBannerGO;
+        [SerializeReference]
+        private Image colorable;
+        [SerializeReference]
+        private TMP_Text stallBannerText;
 
-        public Color NeutralColor;
-        public Color AttentionColor;
-
-        public float TimeForAttentionState = 3f;
+        [Header("Private Properties")]
         private float curTimeForAttentionState { get; set; } = 0;
-        public AnimationCurve AttentionStateLerpColorTimer;
 
-        public GameConductor GameConductor;
-        public TurnOrderHolder TurnOrderHolder;
+        [Header("Private Fields")]
+        [SerializeField]
+        private Color neutralColor;
+        [SerializeField]
+        private Color attentionColor;
+        [SerializeField]
+        private float timeForAttentionState = 3f;
+        [SerializeField]
+        private AnimationCurve attentionStateLerpColorTimer;
+
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener boardGameListener;
 
         private void Awake()
         {
-            this.TurnOrderHolder.OnTurnStarted += this.OnTurnUpdate;
-            this.Colorable.color = this.NeutralColor;
+            this.colorable.color = this.neutralColor;
             this.Clear(null);
+
+            this.boardGameListener.OnCurrentEventsChanged += this.RegisterEventCallbacks;
         }
 
-        public void OnTurnUpdate(PlayerSide _, int roundNumber)
+        private void RegisterEventCallbacks(BoardStateEvents listener)
         {
-            this.Colorable.color = this.NeutralColor;
+            listener.OnPlayerStartTurn += this.OnTurnUpdate;
+            listener.OnGameConclusion += this.Clear;
+        }
 
-            if (this.GameConductor.CurrentBoardState.StallTurnEmbargoLifted())
+        public void OnTurnUpdate(BoardState currentBoardState, PlayerSide _, int roundNumber)
+        {
+            this.colorable.color = this.neutralColor;
+
+            if (currentBoardState.StallTurnEmbargoLifted())
             {
-                this.StallBannerGO.SetActive(false);
+                this.stallBannerGO.SetActive(false);
                 return;
             }
 
-            this.StallBannerGO.SetActive(true);
+            this.stallBannerGO.SetActive(true);
 
-            int remainingTurns = this.GameConductor.CurrentBoardState.BasedOnConfiguration.StallTurn - this.GameConductor.CurrentBoardState.CurrentRound;
+            int remainingTurns = currentBoardState.BasedOnConfiguration.StallTurn - currentBoardState.CurrentRound;
 
             if (remainingTurns == 1)
             {
-                this.StallBannerText.text = $"No Connections For: 1 More Turn";
+                this.stallBannerText.text = $"No Connections For: 1 More Turn";
             }
             else
             {
-                this.StallBannerText.text = $"No Connections For: {remainingTurns} More Turns";
+                this.stallBannerText.text = $"No Connections For: {remainingTurns} More Turns";
             }
         }
 
-        public void Clear(PlayerSide _) => this.StallBannerGO.SetActive(false);
+        public void Clear(PlayerSide _) => this.stallBannerGO.SetActive(false);
 
-        public void CallAttention() => this.curTimeForAttentionState = this.TimeForAttentionState;
+        public void CallAttention() => this.curTimeForAttentionState = this.timeForAttentionState;
 
         private void Update()
         {
             if (this.curTimeForAttentionState <= 0)
             {
-                this.Colorable.color = this.NeutralColor;
+                this.colorable.color = this.neutralColor;
                 return;
             }
 
             this.curTimeForAttentionState -= Time.deltaTime;
-            this.Colorable.color = Color.Lerp(this.NeutralColor, this.AttentionColor, this.curTimeForAttentionState / this.TimeForAttentionState);
+            this.colorable.color = Color.Lerp(this.neutralColor, this.attentionColor, this.curTimeForAttentionState / this.timeForAttentionState);
         }
     }
 }

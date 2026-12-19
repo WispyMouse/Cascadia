@@ -9,6 +9,7 @@
     using Cascadia.Unity.UI;
     using UnityEngine;
     using UnityEngine.AddressableAssets;
+    using UnityEngine.Assertions;
     using static UnityEngine.Audio.GeneratorInstance;
 
     public class PersistentGameConfiguration : MonoBehaviour
@@ -255,6 +256,10 @@
 
         public PlayerProfile GetPlayerProfile(PlayerSide forSide)
         {
+            Assert.IsNotNull(forSide, $"{nameof(forSide)} should never be null.");
+
+            Debug.Log($"[{nameof(PersistentGameConfiguration)}] [{nameof(GetPlayerProfile)}] Getting index {forSide.PlayerProfileIndex} while there are {this.players.Count} players");
+
             return this.players[forSide.PlayerProfileIndex];
         }
 

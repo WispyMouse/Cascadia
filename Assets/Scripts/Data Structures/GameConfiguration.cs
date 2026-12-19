@@ -61,6 +61,7 @@
 
             this.AllCoordinates = Array.Empty<Coordinate>();
             this.IsSquare = true;
+
             this.SaturateSquareCoordinates();
         }
 

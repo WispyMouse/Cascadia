@@ -15,8 +15,6 @@
         private Camera hoverCamera;
         [SerializeReference]
         private GameConductor gameConductor;
-        [SerializeReference]
-        private TurnOrderHolder turnOrderHolder;
 
         [Header("Private Fields")]
         private GameCellRenderer lastHoveredCell { get; set; } = null;
@@ -45,7 +43,7 @@
                 return;
             }
 
-            if (this.turnOrderHolder.PlayerIsHuman(this.gameConductor.CurrentBoardState.CurrentPlayerSide))
+            if (!this.gameConductor.CurrentBoardState.CurrentPlayerSide.IsAI)
             {
                 this.HandleHover();
             }

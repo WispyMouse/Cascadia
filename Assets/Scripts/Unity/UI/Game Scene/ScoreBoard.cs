@@ -8,8 +8,6 @@
     {
         public Image WinnerIconImage;
 
-        public TurnOrderHolder TurnOrderHolder;
-
         public Transform WinnerIconHolder;
 
         private int maxDisplayedWins { get; set; } = 9;

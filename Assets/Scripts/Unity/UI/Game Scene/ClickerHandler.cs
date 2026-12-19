@@ -14,8 +14,6 @@
         private Camera clickCamera;
         [SerializeReference]
         private GameConductor gameConductor;
-        [SerializeReference]
-        private TurnOrderHolder turnOrderHolder;
 
         private void Update()
         {
@@ -29,7 +27,7 @@
                 return;
             }
 
-            if (this.turnOrderHolder.PlayerIsHuman(this.gameConductor.CurrentBoardState.CurrentPlayerSide))
+            if (!this.gameConductor.CurrentBoardState.CurrentPlayerSide.IsAI)
             {
                 this.HandleLeftClick();
             }

@@ -17,15 +17,9 @@
     {
         public delegate void OnGameRestartedDelegate(BoardState newBoard);
 
-        [Header("Public Properties")]
-        public bool GameConductorWarmedUp { get; private set; } = false;
-        public OnGameRestartedDelegate OnGameRestarted { get; set; }
-
         [Header("Scene Managers")]
         [SerializeReference]
         private Camera clickCamera;
-        [SerializeReference]
-        private TurnOrderHolder turnOrderHolder;
         [SerializeReference]
         private GameplayGridPainter gridPainter;
         [SerializeReference]
@@ -37,13 +31,19 @@
         [SerializeReference]
         private CascadeBanner cascadeBanner;
         [SerializeReference]
-        private StallBanner stallBanner;
-        [SerializeReference]
         private WinnerBannerShower winnerBannerIconShower;
         [SerializeReference]
         private GameObject rewindButtonHolder;
         [SerializeReference]
         private ChallengeBanner challengeBanner;
+
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener boardGameListener;
+
+        [Header("Public Properties")]
+        public bool GameConductorWarmedUp { get; private set; } = false;
+        public OnGameRestartedDelegate OnGameRestarted { get; set; }
 
         public IReadOnlyDictionary<Coordinate, GameCellRenderer> PositionsToCells { get; set; } = new Dictionary<Coordinate, GameCellRenderer>();
 
@@ -96,22 +96,30 @@
             this.winnerBannerIconShower.HideBanner();
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
+            this.boardGameListener.SetCurrentBoardState(this.CurrentBoardState);
+
+            foreach (PlayerProfile curProfile in PersistentGameConfiguration.Singleton.Players)
+            {
+                this.CurrentBoardState.GetPlayerSideForProfileIndex(curProfile.Index).IsAI = curProfile.IsAI;
+            }
+
             this.CurrentBoardState.BoardStateEvents.OnGameConclusion += async player => { await this.DeclarePlayerVictorious(player); };
-            this.CurrentBoardState.BoardStateEvents.OnGameConclusion += this.stallBanner.Clear;
             this.CurrentBoardState.BoardStateEvents.OnPlayerStartTurn += this.currentTurnPanel.UpdateToNewTurn;
             this.CurrentBoardState.BoardStateEvents.OnPlayerRestored += this.currentTurnPanel.RestorePlayer;
 
             this.gridPainter.Paint(PersistentGameConfiguration.Singleton.GameConfiguration);
             this.PositionsToCells = this.gridPainter.PositionToCells;
 
-            this.currentTurnPanel.ResetGame();
+            this.currentTurnPanel.ResetGame(this.CurrentBoardState);
             this.cascadeBanner.ResetGame();
 
             this.OnGameRestarted?.Invoke(this.CurrentBoardState);
 
             this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
-            this.turnOrderHolder.OnTurnStarted?.Invoke(this.CurrentBoardState.CurrentPlayerSide, this.CurrentBoardState.CurrentRound);
+
+            this.boardGameListener.CurrentEvents.OnGameStart?.Invoke(this.CurrentBoardState);
+            this.boardGameListener.CurrentEvents.OnPlayerStartTurn?.Invoke(this.CurrentBoardState, this.CurrentBoardState.CurrentPlayerSide, 1);
         }
 
         public void ChooseCell(Coordinate toChoose) => this.ChooseCell(this.PositionsToCells[toChoose]);
@@ -126,8 +134,8 @@
 
             if (!this.CurrentBoardState.MoveCommandLegalToPlay(command))
             {
+                // TODO: Indicate why you can't place something in this state
                 Debug.LogError("Can't play that command! We should tell the user why somehow.", this);
-                this.stallBanner.CallAttention();
                 return;
             }
 
@@ -163,8 +171,6 @@
             this.rewindButtonHolder.SetActive(true);
 
             toChoose.SetHighlightStatus(true);
-
-            this.turnOrderHolder.OnTurnStarted?.Invoke(this.CurrentBoardState.CurrentPlayerSide, this.CurrentBoardState.CurrentRound);
         }
 
         public void DrawLineBetween(CellsConnection connection, PlayerProfile faction)

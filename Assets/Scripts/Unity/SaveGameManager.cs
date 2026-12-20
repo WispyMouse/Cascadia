@@ -1,7 +1,7 @@
-﻿using System;
-using System.IO;
-namespace Cascadia.Unity
+﻿namespace Cascadia.Unity
 {
+    using System;
+    using System.IO;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
@@ -46,7 +46,7 @@ namespace Cascadia.Unity
                     }
                     catch (Exception e)
                     {
-                        Debug.LogError(e.Message);
+                        Debug.LogException(e);
                     }
                 }
             }

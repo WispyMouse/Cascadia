@@ -83,7 +83,7 @@
         /// </summary>
         /// <param name="forProfile"></param>
         /// <returns></returns>
-        public static async Task AssignRandomSpriteFromAddressablesAsync(PlayerProfile forProfile)
+        public static async Awaitable AssignRandomSpriteFromAddressablesAsync(PlayerProfile forProfile)
         {
             Sprite sprite;
             string category;
@@ -99,6 +99,11 @@
                 // Ensure no one else has this same icon
                 for (int ii = 0, count = PersistentGameConfiguration.Singleton.Players.Count; ii < count; ii++)
                 {
+                    if (ii == forProfile.Index)
+                    {
+                        continue;
+                    }
+
                     if (PersistentGameConfiguration.Singleton.Players[ii].SpriteStatus == PlayerProfile.PlayerProfileSpriteStatus.Saturated
                         && ReferenceEquals(PersistentGameConfiguration.Singleton.Players[ii].Sprite, sprite))
                     {

@@ -12,7 +12,9 @@
         [SerializeReference]
         private BoardGameListener gameListener;
 
-        public GameConductor GameConductor;
+        [Header("Scene Managers")]
+        [SerializeReference]
+        private GameConductor gameConductor;
 
         private Coroutine thinkingCoroutine { get; set; }
 
@@ -38,7 +40,7 @@
             }
         }
 
-        private void OnTurnStarted(BoardState _, PlayerSide turn)
+        private void OnTurnStarted(BoardState boardState, PlayerSide toAct)
         {
             if (this.thinkingCoroutine != null)
             {
@@ -46,31 +48,31 @@
                 this.thinkingCoroutine = null;
             }
 
-            if (!this.GameConductor.CurrentBoardState.AnyEmptySpots())
+            if (!boardState.AnyEmptySpots())
             {
                 return;
             }
 
-            if (this.GameConductor.CurrentBoardState == null || this.GameConductor.CurrentBoardState.CurrentGameState == BoardState.GameStateEnum.End)
+            if (boardState.CurrentGameState == BoardState.GameStateEnum.End)
             {
                 return;
             }
 
             // If this side has been eliminated, skip them
-            if (!this.GameConductor.CurrentBoardState.IsTurnOrderStillInGame(turn.TurnOrderIndex))
+            if (!boardState.IsTurnOrderStillInGame(toAct))
             {
                 return;
             }
 
             // If there are no possible moves, do nothing
-            if (!this.GameConductor.CurrentBoardState.AnyEmptySpots())
+            if (!boardState.AnyEmptySpots())
             {
                 return;
             }
 
             // If the current player is human, do nothing
             // Everything below here is AI thinking
-            if (!turn.IsAI)
+            if (!toAct.IsAI)
             {
                 return;
             }
@@ -81,52 +83,52 @@
                 this.StopCoroutine(this.thinkingCoroutine);
             }
 
-            this.thinkingCoroutine = this.StartCoroutine(this.AIThinksAndTakesTurn());
+            this.thinkingCoroutine = this.StartCoroutine(this.AIThinksAndTakesTurn(boardState, toAct));
         }
 
-        private IEnumerator AIThinksAndTakesTurn()
+        private IEnumerator AIThinksAndTakesTurn(BoardState boardState, PlayerSide toAct)
         {
-            PlayerSide side = this.GameConductor.CurrentBoardState.CurrentPlayerSide;
-            PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(side);
+            PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(toAct);
 
             float randomWait = this.TimeForAIToThinkAdditionalSeconds.Evaluate(Random.Range(0, 1f));
 
-            if (this.GameConductor.CurrentBoardState.CurrentGameState == BoardState.GameStateEnum.Cascade)
+            if (boardState.CurrentGameState == BoardState.GameStateEnum.Cascade)
             {
                 randomWait += this.AdditionalTimeDuringCascade.Evaluate(Random.Range(0, 1f));
             }
 
-            Debug.Log($"({PersistentGameConfiguration.Singleton.GetPlayerProfile(side).AICore.name}) Starting to think for {profile.PlayerName} profile index {profile.Index} turn order {side.TurnOrderIndex}, waiting {randomWait} seconds...", this);
+            PlayerProfile playerProfile = PersistentGameConfiguration.Singleton.GetPlayerProfile(toAct);
+            Debug.Log($"({playerProfile.AICore.name}) Starting to think for {profile.PlayerName} profile index {profile.Index} turn order {toAct.TurnOrderIndex}, waiting {randomWait} seconds...", this);
 
             // TODO: Find a good programmatic way to always utilize animation speed
             // instead of needing to remember to include it everywhere
             yield return new WaitForSeconds((this.TimeForAIToThinkBase + randomWait) * PersistentGameConfiguration.Singleton.AnimationSpeedModifier);
 
-            if (this.GameConductor.CurrentBoardState.CurrentGameState == BoardState.GameStateEnum.End)
+            if (boardState.CurrentGameState == BoardState.GameStateEnum.End)
             {
                 yield break;
             }
 
             this.thinkingCoroutine = null;
 
-            AICore core = PersistentGameConfiguration.Singleton.GetPlayerProfile(side).AICore;
+            AICore core = playerProfile.AICore;
             if (core.AutoPlay)
             {
                 Coordinate? move =
-                PersistentGameConfiguration.Singleton.GetPlayerProfile(side).AICore
-                .DetermineMove(side, this.GameConductor.CurrentBoardState);
+                playerProfile.AICore
+                .DetermineMove(toAct, boardState);
 
                 if (!move.HasValue)
                 {
-                    Debug.LogError($"AICore {PersistentGameConfiguration.Singleton.GetPlayerProfile(side).AICore.name} has determined no valid move available.");
+                    Debug.LogError($"AICore {playerProfile.AICore.name} has determined no valid move available.");
                 }
 
 #if UNITY_EDITOR
-                MoveCommandConsequences command = this.GameConductor.CurrentBoardState.GenerateConsequencesFromMoveCommand(new MoveCommand(side, move.Value));
-                Debug.Log($"({PersistentGameConfiguration.Singleton.GetPlayerProfile(side).AICore.name}) Making move at {move}, expecting {command.ConnectionsMade.Count} connections", this);
+                MoveCommandConsequences command = boardState.GenerateConsequencesFromMoveCommand(new MoveCommand(toAct, move.Value));
+                Debug.Log($"({PersistentGameConfiguration.Singleton.GetPlayerProfile(toAct).AICore.name}) Making move at {move}, expecting {command.ConnectionsMade.Count} connections", this);
 #endif
 
-                this.GameConductor.ChooseCell(move.Value);
+                this.gameConductor.ChooseCell(move.Value);
             }
             else
             {

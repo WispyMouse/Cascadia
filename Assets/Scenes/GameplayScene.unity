@@ -484,6 +484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abbe6105ae15c854a8efac1858303143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.ChallengeBanner
+  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   bannerParent: {fileID: 487968481}
   award: {fileID: 1962995607}
   challengeTitle: {fileID: 2065211476}
@@ -2093,8 +2094,6 @@ MonoBehaviour:
   toggleParent: {fileID: 342207172}
   cascadeAnimator: {fileID: 1029610779}
   boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
-  NoWinnerSpeed: 0.7
-  WinnerSpeed: 3
 --- !u!114 &907875805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4070,7 +4069,6 @@ MonoBehaviour:
   noMoreMovesPanel: {fileID: 1107159041}
   winnerBannerIconShower: {fileID: 907875807}
   rewindButtonHolder: {fileID: 1858393080}
-  challengeBanner: {fileID: 487968484}
   boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   lineRendererPF: {fileID: 8150672129194225867, guid: 5d608d5c55c05544b9687cafc4e5d28c, type: 3}
 --- !u!4 &1339510087
@@ -5469,7 +5467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIThinkerLoop
   gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
-  GameConductor: {fileID: 1339510086}
+  gameConductor: {fileID: 1339510086}
   TimeForAIToThinkBase: 0.25
   TimeForAIToThinkAdditionalSeconds:
     serializedVersion: 2

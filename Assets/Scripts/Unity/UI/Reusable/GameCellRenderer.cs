@@ -53,7 +53,7 @@
             // unset the side index and player profile
             if (newState == ShowOwnershipStateEnum.NotOwned)
             {
-                Debug.Log($"{nameof(GameCellRenderer)}.{nameof(SetSide)} {this.Coordinate} Clearing ownership of this cell renderer");
+                // Debug.Log($"{nameof(GameCellRenderer)}.{nameof(SetSide)} {this.Coordinate} Clearing ownership of this cell renderer");
                 this.Clear();
                 return;
             }
@@ -61,7 +61,7 @@
             SpriteRenderer rendererToSelect = newState == ShowOwnershipStateEnum.Previewed ? this.previewedSpriteRenderer : this.iconSpriteRenderer;
             SpriteRenderer rendererToDeSelect = newState == ShowOwnershipStateEnum.Previewed ? this.iconSpriteRenderer : this.previewedSpriteRenderer;
 
-            Debug.Log($"{nameof(GameCellRenderer)}.{nameof(SetSide)} {this.Coordinate} {nameof(newState)}: {newState}");
+            // Debug.Log($"{nameof(GameCellRenderer)}.{nameof(SetSide)} {this.Coordinate} {nameof(newState)}: {newState}");
 
             rendererToDeSelect.sprite = null;
             player.AssignSpriteWhenReady(rendererToSelect);

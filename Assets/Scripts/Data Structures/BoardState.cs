@@ -268,8 +268,6 @@
                 }
             }
 
-            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide);
-
             // Removed knocked out players, and consider end game state
             if (consequences.PlayerSidesRemoved.Any())
             {
@@ -306,6 +304,8 @@
                 this.CurrentGameState = GameStateEnum.Cascade;
             }
 
+            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide);
+
             if (!this.AnyLegalMovesRemainForPlayer(toApply.Side, out _))
             {
                 this.CurrentGameState = GameStateEnum.End;
@@ -322,7 +322,7 @@
                         // Count backwards through players to get most recent plays
                         int turnIndex = (this.CurrentPlayerTurnIndex - ii + this.BasedOnConfiguration.PlayerCount) % this.BasedOnConfiguration.PlayerCount;
 
-                        if (!this.IsTurnOrderStillInGame(turnIndex))
+                        if (!this.IsTurnOrderStillInGame(toApply.Side))
                         {
                             continue;
                         }
@@ -333,12 +333,11 @@
                 }
 
                 this.BoardStateEvents.OnGameConclusion?.Invoke(this.Winner);
-                return;
             }
 
             if (advancePlayer)
             {
-                this.AdvancePlayer();
+                this.AdvanceToNextPlayerTurn();
             }
         }
 
@@ -629,7 +628,7 @@
                 this.CurrentGameState = GameStateEnum.Playing;
             }
 
-            this.AdvancePlayer(reversePlayer: true);
+            this.AdvanceToNextPlayerTurn(reversePlayer: true);
             // We certainly no longer have a winner
             this.Winner = null;
 
@@ -648,7 +647,7 @@
             return toRemove;
         }
 
-        public void AdvancePlayer(bool reversePlayer = false)
+        public void AdvanceToNextPlayerTurn(bool reversePlayer = false)
         {
             // If we're advancing, add one. Reversing, minus one
             // This will modulo around the player count and let us find the next valid player
@@ -673,7 +672,9 @@
 
                 PlayerSide side = this.PlayerOrder[nextProspectivePlayer];
 
-                if (!this.IsTurnOrderStillInGame(side.TurnOrderIndex))
+                // If a player has been knocked out, they're definitely not the player we should select.
+                // Run this loop again and find some other platyer
+                if (!this.IsTurnOrderStillInGame(side))
                 {
                     continue;
                 }
@@ -728,11 +729,11 @@
 
         public IEnumerable<PlayerSide> GetSidesStillInGame() => this.PlayerSidesStillInGame;
 
-        public bool IsTurnOrderStillInGame(int sideIndex)
+        public bool IsTurnOrderStillInGame(PlayerSide playerSide)
         {
             foreach (PlayerSide remainingSide in this.PlayerSidesStillInGame)
             {
-                if (remainingSide.PlayerProfileIndex == sideIndex)
+                if (remainingSide.PlayerProfileIndex == playerSide.PlayerProfileIndex)
                 {
                     return true;
                 }

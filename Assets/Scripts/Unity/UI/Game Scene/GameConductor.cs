@@ -32,8 +32,6 @@
         private WinnerBannerShower winnerBannerIconShower;
         [SerializeReference]
         private GameObject rewindButtonHolder;
-        [SerializeReference]
-        private ChallengeBanner challengeBanner;
 
         [Header("Scriptable Objects")]
         [SerializeReference]
@@ -122,7 +120,7 @@
 
         public void ChooseCell(GameCellRenderer toChoose)
         {
-            Debug.Log($"Attempting to choose cell {toChoose.Coordinate}", this);
+            Debug.Log($"[{nameof(GameConductor)}] [{nameof(ChooseCell)}] Attempting to choose cell {toChoose.Coordinate}", this);
 
             PlayerSide takingTurn = this.CurrentBoardState.CurrentPlayerSide;
             PlayerProfile player = PersistentGameConfiguration.Singleton.GetPlayerProfile(takingTurn);
@@ -131,7 +129,7 @@
             if (!this.CurrentBoardState.MoveCommandLegalToPlay(command))
             {
                 // TODO: Indicate why you can't place something in this state
-                Debug.LogError("Can't play that command! We should tell the user why somehow.", this);
+                Debug.LogError("[{nameof(GameConductor)}] [{nameof(ChooseCell)}] Can't play that command! We should tell the user why somehow.", this);
                 return;
             }
 
@@ -160,6 +158,7 @@
 
             foreach (PlayerSide playerSideRemoved in consequences.PlayerSidesRemoved)
             {
+                Debug.Log($"[{nameof(GameConductor)}] [{nameof(ChooseCell)}] Player removed by this play: TURN ORDER {playerSideRemoved.TurnOrderIndex}");
                 this.currentTurnPanel.KnockOutPlayer(playerSideRemoved);
             }
 
@@ -201,7 +200,6 @@
             {
                 this.canAwardChallengeWin = false;
                 await SaveGameManager.Singleton.SaveChallengeWin(PersistentGameConfiguration.Singleton.CurrentChallenge);
-                this.challengeBanner.UpdateIconForClearCount(await SaveGameManager.Singleton.GetClearCount(PersistentGameConfiguration.Singleton.CurrentChallenge));
             }
         }
 

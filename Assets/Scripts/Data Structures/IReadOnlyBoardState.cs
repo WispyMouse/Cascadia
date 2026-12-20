@@ -20,7 +20,7 @@
         public int CurrentPlayerIndex { get; }
         public PlayerSide CurrentPlayerSide { get; }
 
-        public bool IsTurnOrderStillInGame(int turnOrder);
+        public bool IsTurnOrderStillInGame(PlayerSide turnOrder);
         public IEnumerable<PlayerSide> GetSidesStillInGame();
         public PlayerSide GetCoordinateOwnership(Coordinate coordinate);
         public GameStateEnum CurrentGameState { get; }

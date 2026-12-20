@@ -2,12 +2,18 @@
 {
     using System;
     using System.Collections.Generic;
+    using Cascadia.DataStructures;
     using TMPro;
     using UnityEngine;
+    using UnityEngine.Assertions;
     using UnityEngine.UI;
 
     public class ChallengeBanner : MonoBehaviour
     {
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener gameListener;
+
         [Header("Internal Components")]
         [SerializeReference]
         private Transform bannerParent;
@@ -20,17 +26,38 @@
         [SerializeField]
         private List<Sprite> clearSprites = new();
 
-        private async void Start()
+        private void Awake()
+        {
+            this.gameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
+            this.bannerParent.gameObject.SetActive(false);
+        }
+
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnGameConclusion += this.UpdateIcon;
+        }
+
+        private void Start()
         {
             if (!PersistentGameConfiguration.Singleton.ChallengeIsSet)
             {
                 this.bannerParent.gameObject.SetActive(false);
                 return;
             }
+        }
+
+        private async void UpdateIcon(PlayerSide _)
+        {
+            if (!PersistentGameConfiguration.Singleton.ChallengeIsSet)
+            {
+                return;
+            }
+
+            const string message = "Expecting current challenge to be set, because the flag suggests it is set.";
+            Assert.IsNotNull(PersistentGameConfiguration.Singleton.CurrentChallenge, message);
 
             this.bannerParent.gameObject.SetActive(true);
             this.challengeTitle.text = PersistentGameConfiguration.Singleton.CurrentChallenge.ChallengeName;
-
             int clearCount = await SaveGameManager.Singleton.GetClearCount(PersistentGameConfiguration.Singleton.CurrentChallenge);
             this.UpdateIconForClearCount(clearCount);
         }

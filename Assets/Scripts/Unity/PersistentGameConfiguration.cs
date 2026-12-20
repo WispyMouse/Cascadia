@@ -42,7 +42,7 @@
         /// </summary>
         public float AnimationSpeedModifier =>
 #if UNITY_INCLUDE_TESTS
-                .01f;
+                .4f;
 #else
                 return 1f;
 #endif
@@ -177,8 +177,7 @@
         {
             Debug.Log($"{nameof(PersistentGameConfiguration)} {nameof(AddPlayer)} Adding new player, index {this.players.Count}");
 
-            // Fire-and-forget way of assigning sprites after they're loaded
-            static async void AssignAddedPlayerASprite(PlayerProfile playerProfile)
+            static async Awaitable AssignAddedPlayerASprite(PlayerProfile playerProfile)
             {
                 await SpriteLookup.AssignRandomSpriteFromAddressablesAsync(playerProfile);
             }
@@ -191,9 +190,9 @@
 
             if (setSprite)
             {
-                // Fire off async void to eventually assign graphic
+                // Fire-and-forget request for graphics
                 // We can know if there isn't an assigned graphic yet by asking PlayerProfile.HasSprite
-                AssignAddedPlayerASprite(newProfile);
+                _ = AssignAddedPlayerASprite(newProfile);
             }
 
             newProfile.KnockoutColor = this.knockoutColorsForTurns[newProfile.Index];
@@ -256,9 +255,10 @@
 
         public PlayerProfile GetPlayerProfile(PlayerSide forSide)
         {
-            Assert.IsNotNull(forSide, $"{nameof(forSide)} should never be null.");
+            const string message = nameof(forSide) + " should never be null.";
+            Assert.IsNotNull(forSide, message);
 
-            Debug.Log($"[{nameof(PersistentGameConfiguration)}] [{nameof(GetPlayerProfile)}] Getting index {forSide.PlayerProfileIndex} while there are {this.players.Count} players");
+            // Debug.Log($"[{nameof(PersistentGameConfiguration)}] [{nameof(GetPlayerProfile)}] Getting index {forSide.PlayerProfileIndex} while there are {this.players.Count} players");
 
             return this.players[forSide.PlayerProfileIndex];
         }

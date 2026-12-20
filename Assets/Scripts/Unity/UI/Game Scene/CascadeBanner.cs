@@ -20,6 +20,7 @@
         private void Awake()
         {
             this.boardGameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
+            this.toggleParent.SetActive(false);
         }
 
         private void RegisterCallbacks(BoardStateEvents events)

@@ -130,7 +130,7 @@
         /// <returns></returns>
         public static IEnumerable<int[]> FastPowerSetWithoutEmpty(int range)
         {
-            int[] seq = Enumerable.Range(1, range).ToArray();
+            int[] seq = Enumerable.Range(0, range).ToArray();
 
             int[][] powerSet = new int[1 << seq.Length][];
             powerSet[0] = new int[0]; // starting only with empty set

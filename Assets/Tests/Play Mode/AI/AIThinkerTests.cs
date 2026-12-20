@@ -172,7 +172,7 @@
                 // then the AI must have gotten stuck
                 if (config.Players[coordinateBySide.Side].IsAI)
                 {
-                    float waitingTimeLeft = 1f;
+                    float waitingTimeLeft = 2f;
                     bool turnTaken = false;
 
                     void markTurnTaken(PlayerSide playerSide)

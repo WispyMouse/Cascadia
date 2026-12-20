@@ -268,6 +268,8 @@
                 }
             }
 
+            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide, consequences);
+
             // Removed knocked out players, and consider end game state
             if (consequences.PlayerSidesRemoved.Any())
             {
@@ -303,8 +305,6 @@
             {
                 this.CurrentGameState = GameStateEnum.Cascade;
             }
-
-            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide);
 
             if (!this.AnyLegalMovesRemainForPlayer(toApply.Side, out _))
             {
@@ -603,7 +603,7 @@
             foreach (PlayerSide playerSideRemovedToRestore in toRemove.PlayerSidesRemoved)
             {
                 this.PlayerSidesStillInGame.Add(playerSideRemovedToRestore);
-                this.BoardStateEvents.OnPlayerRestored?.Invoke(playerSideRemovedToRestore);
+                this.BoardStateEvents.OnPlayerRestored?.Invoke(playerSideRemovedToRestore, toRemove);
             }
 
             // Remove any added connection

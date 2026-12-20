@@ -23,8 +23,6 @@
         [SerializeReference]
         private GameplayGridPainter gridPainter;
         [SerializeReference]
-        private CurrentTurnPanel currentTurnPanel;
-        [SerializeReference]
         private ScoreBoard scoreBoard;
         [SerializeReference]
         private GameObject noMoreMovesPanel;
@@ -100,19 +98,14 @@
             }
 
             this.CurrentBoardState.BoardStateEvents.OnGameConclusion += async player => { await this.DeclarePlayerVictorious(player); };
-            this.CurrentBoardState.BoardStateEvents.OnPlayerStartTurn += this.currentTurnPanel.UpdateToNewTurn;
-            this.CurrentBoardState.BoardStateEvents.OnPlayerRestored += this.currentTurnPanel.RestorePlayer;
 
             this.gridPainter.Paint(PersistentGameConfiguration.Singleton.GameConfiguration);
             this.PositionsToCells = this.gridPainter.PositionToCells;
 
-            this.currentTurnPanel.ResetGame(this.CurrentBoardState);
-
-            this.OnGameRestarted?.Invoke(this.CurrentBoardState);
-
             this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
 
+            this.OnGameRestarted?.Invoke(this.CurrentBoardState);
             this.CurrentBoardState.DeclareStartOfGame();
         }
 
@@ -154,14 +147,6 @@
                 }
             }
 
-            this.currentTurnPanel.SetCascade(takingTurn, consequences.ConnectionsMade.Count);
-
-            foreach (PlayerSide playerSideRemoved in consequences.PlayerSidesRemoved)
-            {
-                Debug.Log($"[{nameof(GameConductor)}] [{nameof(ChooseCell)}] Player removed by this play: TURN ORDER {playerSideRemoved.TurnOrderIndex}");
-                this.currentTurnPanel.KnockOutPlayer(playerSideRemoved);
-            }
-
             this.CurrentBoardState.ApplyMoveCommand(command);
             this.rewindButtonHolder.SetActive(true);
 
@@ -179,7 +164,7 @@
             this.connectionToRenderer.Add(connection, newRenderer);
         }
 
-        public async Task DeclarePlayerVictorious(PlayerSide winner)
+        public async Awaitable DeclarePlayerVictorious(PlayerSide winner)
         {
             if (winner == null)
             {
@@ -240,14 +225,7 @@
                     Destroy(renderer.gameObject);
                 }
 
-                foreach (PlayerSide side in undoneCommand.PlayerSidesRemoved)
-                {
-                    this.currentTurnPanel.RestorePlayer(side);
-                }
-
                 this.PositionsToCells[undoneCommand.FromCommand.Position].Clear();
-
-                this.currentTurnPanel.SetCascade(undoneCommand.FromCommand.Side, undoneCommand.PreviousCascadeLevel);
 
                 // When we reach a non-ai human player, stop
                 // This way we'll "undo" AI turns until we paint over them.

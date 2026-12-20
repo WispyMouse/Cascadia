@@ -232,7 +232,7 @@
             this.OnGameplaySettingsUpdated?.Invoke(this.gameConfiguration);
         }
 
-        public async Task HumanitizeForTests()
+        public async Awaitable HumanitizeForTests()
         {
             this.aiCores.Clear();
             this.EnsurePlayerCount(BoardState.MINIMUMPLAYERS);
@@ -244,7 +244,7 @@
                 {
                     if (profile.SpriteStatus != PlayerProfile.PlayerProfileSpriteStatus.Saturated)
                     {
-                        await Task.Delay(1);
+                        await Awaitable.NextFrameAsync();
                         break;
                     }
                 }

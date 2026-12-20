@@ -78,7 +78,7 @@
             await this.OnPlusAsync();
         }
 
-        public async Task OnPlusAsync()
+        public async Awaitable OnPlusAsync()
         {
             await this.getPlayerSemaphore.WaitAsync();
 
@@ -88,7 +88,7 @@
 
             while (newProfile.SpriteStatus != PlayerProfile.PlayerProfileSpriteStatus.Saturated)
             {
-                await Task.Delay(1);
+                await Awaitable.NextFrameAsync();
             }
 
             this.getPlayerSemaphore.Release();

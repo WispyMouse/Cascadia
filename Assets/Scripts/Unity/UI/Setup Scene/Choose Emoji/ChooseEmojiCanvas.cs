@@ -73,7 +73,7 @@
             await this.ShowCategory(category);
         }
 
-        private async Task ShowCategory(string category)
+        private async Awaitable ShowCategory(string category)
         {
             await this.showCategorySemaphore.WaitAsync();
 

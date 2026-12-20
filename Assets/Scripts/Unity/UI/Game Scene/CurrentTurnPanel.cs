@@ -32,8 +32,13 @@
 
         private void RegisterEventCallbacks(BoardStateEvents newState)
         {
+            newState.OnPlayerMadeMove += this.UpdateCascadeFromMove;
+            newState.OnPlayerMadeMove += this.KnockOutFromMove;
             newState.OnPlayerStartTurn += this.UpdateToNewTurn;
             newState.OnGameStart += this.ResetGame;
+            newState.OnPlayerRestored += this.ConsiderRestore;
+            newState.OnGameConclusion += this.SelectWinningPlayer;
+
         }
 
         public void ResetGame(BoardState boardState)
@@ -64,7 +69,7 @@
 
         public void UpdateToNewTurn(BoardState boardState, PlayerSide newTurn)
         {
-            for (int ii = 0; ii < boardState.BasedOnConfiguration.PlayerCount; ii++)
+            for (int ii = 0; ii < this.entries.Count; ii++)
             {
                 this.entries[ii].SetCurrentTurn(ii == newTurn.TurnOrderIndex);
             }
@@ -79,7 +84,27 @@
             this.entries[playerSide.TurnOrderIndex].MarkKnockout();
         }
 
-        public void RestorePlayer(PlayerSide side) => this.entries[side.TurnOrderIndex].RestorePlayer(side);
+        public void UpdateCascadeFromMove(PlayerSide played, MoveCommandConsequences move)
+        {
+            this.SetCascade(played, move.ConnectionsMade.Count);
+        }
+
+        public void KnockOutFromMove(PlayerSide _, MoveCommandConsequences consequences)
+        {
+            foreach (PlayerSide playerSideRemoved in consequences.PlayerSidesRemoved)
+            {
+                Debug.Log($"[{nameof(CurrentTurnPanel)}] [{nameof(KnockOutFromMove)}] Player removed by this play: TURN ORDER {playerSideRemoved.TurnOrderIndex}");
+                this.KnockOutPlayer(playerSideRemoved);
+            }
+        }
+
+        public void ConsiderRestore(PlayerSide sideToRestore, MoveCommandConsequences undoneCommand)
+        {
+            foreach (PlayerSide curPlayer in undoneCommand.PlayerSidesRemoved)
+            {
+                this.entries[curPlayer.TurnOrderIndex].RestorePlayer(sideToRestore);
+            }
+        }
 
         public void SetCascade(PlayerSide playerSide, int cascadeLevel) => this.entries[playerSide.TurnOrderIndex].SetCascade(cascadeLevel);
 
@@ -102,5 +127,20 @@
         }
 
         public void HideHints() => this.hintController.HideHints();
+
+        public void SelectWinningPlayer(PlayerSide winner)
+        {
+            foreach (CurrentTurnPanelEntry entry in this.entries)
+            {
+                if (entry.RepresentedSide == winner)
+                {
+                    entry.HighlightWinner();
+                }
+                else
+                {
+                    entry.MarkKnockout();
+                }
+            }
+        }
     }
 }

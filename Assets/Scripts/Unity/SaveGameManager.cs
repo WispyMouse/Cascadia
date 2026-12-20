@@ -61,7 +61,7 @@
             this.loadSaveSemaphore.Release();
         }
 
-        public async Task<SaveGame> GetSave()
+        public async Awaitable<SaveGame> GetSave()
         {
             if (!this.loaded)
             {
@@ -70,17 +70,17 @@
 
             while (!this.loaded)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             return this.activeSaveGame;
         }
 
-        public async Task<int> GetClearCount(ChallengeDefinition challenge)
+        public async Awaitable<int> GetClearCount(ChallengeDefinition challenge)
         {
             while (!this.loaded)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             if (string.IsNullOrWhiteSpace(challenge.Identifier))
@@ -91,7 +91,7 @@
             return this.activeSaveGame.GetClearCount(challenge.Identifier);
         }
 
-        public async Task SaveChallengeWin(ChallengeDefinition challenge)
+        public async Awaitable SaveChallengeWin(ChallengeDefinition challenge)
         {
             await this.loadSaveSemaphore.WaitAsync();
 

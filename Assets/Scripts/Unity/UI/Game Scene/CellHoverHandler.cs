@@ -113,7 +113,7 @@
             toHover.SetSide(player, GameCellRenderer.ShowOwnershipStateEnum.Previewed);
         }
 
-        private void ClearAndRetryHover(PlayerSide _)
+        private void ClearAndRetryHover(PlayerSide _, MoveCommandConsequences __)
         {
             if (this.lastHoveredCell != null && !this.lastHoveredCell.AlreadyPlaced)
             {

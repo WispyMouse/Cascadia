@@ -40,6 +40,8 @@
         private TMP_Text visibilityText;
         [SerializeField]
         private TMP_Text nameText;
+        [SerializeReference]
+        private GameObject winnerIndicator;
 
         [Header("Exposed Properties")]
         public GameObject IsCurrentTurnIndicatorPanel => this.isCurrentTurnIndicatorPanel;
@@ -89,6 +91,7 @@
             this.isCurrentTurnIndicatorArrow.SetActive(false);
             this.isNotTurnIndicator.SetActive(true);
             this.knockoutPanel.SetActive(false);
+            this.winnerIndicator.SetActive(false);
         }
 
         public void SetCascade(int level)
@@ -114,6 +117,10 @@
             this.isNotTurnIndicator.SetActive(false);
             this.isCurrentTurnIndicatorArrow.SetActive(false);
             this.isCurrentTurnIndicatorPanel.SetActive(false);
+
+            // There should never be an active winner indicator, representing a knocked out player
+            // But just in case, let's set that inactive here
+            this.winnerIndicator.SetActive(false);
         }
 
         // Marks the player as back in the game, visually.
@@ -158,5 +165,12 @@
         public void ShowHints() => this.OnShowHints?.Invoke(this.RepresentedSide);
 
         public void HideHints() => this.OnHideHints?.Invoke();
+
+        public void HighlightWinner()
+        {
+            this.isCurrentTurnIndicatorArrow.SetActive(true);
+            this.IsCurrentTurnIndicatorPanel.SetActive(false);
+            this.winnerIndicator.SetActive(true);
+        }
     }
 }

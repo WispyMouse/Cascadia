@@ -29,8 +29,6 @@
         [SerializeReference]
         private GameObject noMoreMovesPanel;
         [SerializeReference]
-        private CascadeBanner cascadeBanner;
-        [SerializeReference]
         private WinnerBannerShower winnerBannerIconShower;
         [SerializeReference]
         private GameObject rewindButtonHolder;
@@ -96,7 +94,7 @@
             this.winnerBannerIconShower.HideBanner();
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
-            this.boardGameListener.SetCurrentBoardState(this.CurrentBoardState);
+            this.boardGameListener.RegisterNewBoardStateEvents(this.CurrentBoardState.BoardStateEvents);
 
             foreach (PlayerProfile curProfile in PersistentGameConfiguration.Singleton.Players)
             {
@@ -111,15 +109,13 @@
             this.PositionsToCells = this.gridPainter.PositionToCells;
 
             this.currentTurnPanel.ResetGame(this.CurrentBoardState);
-            this.cascadeBanner.ResetGame();
 
             this.OnGameRestarted?.Invoke(this.CurrentBoardState);
 
             this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
 
-            this.boardGameListener.CurrentEvents.OnGameStart?.Invoke(this.CurrentBoardState);
-            this.boardGameListener.CurrentEvents.OnPlayerStartTurn?.Invoke(this.CurrentBoardState, this.CurrentBoardState.CurrentPlayerSide, 1);
+            this.CurrentBoardState.DeclareStartOfGame();
         }
 
         public void ChooseCell(Coordinate toChoose) => this.ChooseCell(this.PositionsToCells[toChoose]);

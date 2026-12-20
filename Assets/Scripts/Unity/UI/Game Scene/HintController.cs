@@ -58,7 +58,7 @@
             this.isOn = false;
         }
 
-        public void RefreshHints(BoardState _, PlayerSide side, int __)
+        public void RefreshHints(BoardState _, PlayerSide side)
         {
             if (!this.isOn)
             {

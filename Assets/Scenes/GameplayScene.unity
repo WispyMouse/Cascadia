@@ -2090,9 +2090,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b865a98697a049478a7ab0461863b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CascadeBanner
-  GameConductor: {fileID: 1339510086}
-  ToggleParent: {fileID: 342207172}
-  CascadeAnimator: {fileID: 1029610779}
+  toggleParent: {fileID: 342207172}
+  cascadeAnimator: {fileID: 1029610779}
+  boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   NoWinnerSpeed: 0.7
   WinnerSpeed: 3
 --- !u!114 &907875805
@@ -4068,7 +4068,6 @@ MonoBehaviour:
   currentTurnPanel: {fileID: 1075755431}
   scoreBoard: {fileID: 1655775203}
   noMoreMovesPanel: {fileID: 1107159041}
-  cascadeBanner: {fileID: 907875804}
   winnerBannerIconShower: {fileID: 907875807}
   rewindButtonHolder: {fileID: 1858393080}
   challengeBanner: {fileID: 487968484}

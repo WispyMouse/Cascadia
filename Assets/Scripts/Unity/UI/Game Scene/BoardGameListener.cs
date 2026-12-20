@@ -9,12 +9,12 @@
         public delegate void OnCurrentBoardStateEventsChange(BoardStateEvents events);
         public event OnCurrentBoardStateEventsChange OnCurrentEventsChanged;
 
-        public BoardStateEvents CurrentEvents { get; private set; }
+        private BoardStateEvents currentEvents { get; set; }
 
-        public void SetCurrentBoardState(BoardState boardState)
+        public void RegisterNewBoardStateEvents(BoardStateEvents events)
         {
-            this.CurrentEvents = boardState.BoardStateEvents;
-            this.OnCurrentEventsChanged?.Invoke(this.CurrentEvents);
+            this.currentEvents = events;
+            this.OnCurrentEventsChanged?.Invoke(this.currentEvents);
         }
     }
 }

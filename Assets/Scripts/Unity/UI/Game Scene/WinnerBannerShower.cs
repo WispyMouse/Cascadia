@@ -60,7 +60,7 @@
             this.bannerObject.SetActive(false);
         }
 
-        private void OnUndo(MoveCommandConsequences _)
+        private void OnUndo(BoardState _, MoveCommandConsequences __)
         {
             // If we can undo, then there are certainly no winners anymore. Hide the banner!
             this.HideBanner();

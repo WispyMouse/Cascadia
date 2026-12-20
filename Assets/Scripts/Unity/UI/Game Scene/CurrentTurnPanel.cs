@@ -62,7 +62,7 @@
             this.HideHints();
         }
 
-        public void UpdateToNewTurn(BoardState boardState, PlayerSide newTurn, int _)
+        public void UpdateToNewTurn(BoardState boardState, PlayerSide newTurn)
         {
             for (int ii = 0; ii < boardState.BasedOnConfiguration.PlayerCount; ii++)
             {

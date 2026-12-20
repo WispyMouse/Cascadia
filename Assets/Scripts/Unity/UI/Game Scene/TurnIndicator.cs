@@ -31,9 +31,9 @@
             events.OnPlayerStartTurn += this.OnPlayerTurn;
         }
 
-        private void OnPlayerTurn(BoardState _, PlayerSide playerSide, int roundNumber)
+        private void OnPlayerTurn(BoardState boardState, PlayerSide playerSide)
         {
-            this.turnOrderText.text = $"Round {roundNumber}";
+            this.turnOrderText.text = $"Round {boardState.CurrentRound}";
 
             PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(playerSide);
             profile.AssignSpriteWhenReady(this.currentTurnImage);

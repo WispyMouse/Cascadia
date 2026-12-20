@@ -7,56 +7,54 @@
 
     public class CascadeBanner : MonoBehaviour
     {
-        public GameConductor GameConductor;
-        public GameObject ToggleParent;
-        public CascadeText CascadeAnimator;
+        [Header("Internal Components")]
+        [SerializeReference]
+        private GameObject toggleParent;
+        [SerializeReference]
+        private CascadeText cascadeAnimator;
 
-        public float NoWinnerSpeed = .7f;
-        public float WinnerSpeed = 3f;
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener boardGameListener;
 
-        public void ResetGame()
+        private void Awake()
         {
-            this.GameConductor.CurrentBoardState.BoardStateEvents.OnPlayerMadeMove += this.OnMoveMade;
-            this.GameConductor.CurrentBoardState.BoardStateEvents.OnMoveUndone += this.OnMoveUndone;
-            this.GameConductor.CurrentBoardState.BoardStateEvents.OnGameConclusion += this.OnGameConclusion;
-            this.ToggleParent.SetActive(false);
+            this.boardGameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
         }
 
-        public void OnMoveUndone(MoveCommandConsequences undone) => this.OnMoveMade(undone.FromCommand.Side);
-
-        public void OnMoveMade(PlayerSide playerSide)
+        private void RegisterCallbacks(BoardStateEvents events)
         {
-            if (this.GameConductor.CurrentBoardState.CurrentCascadeLevel == 0)
+            events.OnPlayerStartTurn += this.OnMoveMade;
+            events.OnMoveUndone += this.OnMoveUndone;
+            events.OnGameConclusion += this.OnGameConclusion;
+        }
+
+        public void OnMoveUndone(BoardState newState, MoveCommandConsequences undone) => this.OnMoveMade(newState, undone.FromCommand.Side);
+
+        public void OnMoveMade(BoardState newState, PlayerSide side)
+        {
+            if (newState.CurrentCascadeLevel == 0)
             {
-                this.ToggleParent.SetActive(false);
+                this.toggleParent.SetActive(false);
                 return;
             }
 
-            this.ToggleParent.SetActive(true);
-            if (this.GameConductor.CurrentBoardState.CurrentCascadeLevel == 1)
+            this.toggleParent.SetActive(true);
+            if (newState.CurrentCascadeLevel == 1)
             {
-                this.CascadeAnimator.TextString = "Row x1";
+                this.cascadeAnimator.TextString = "Row x1";
             }
             else
             {
-                this.CascadeAnimator.TextString = $"Cascade x{this.GameConductor.CurrentBoardState.CurrentCascadeLevel}";
+                this.cascadeAnimator.TextString = $"Cascade x{newState.CurrentCascadeLevel}";
             }
 
-            this.CascadeAnimator.EnableAnimation(1f / this.GameConductor.CurrentBoardState.CurrentCascadeLevel);
+            this.cascadeAnimator.EnableAnimation(1f / newState.CurrentCascadeLevel);
         }
 
         public void OnGameConclusion(PlayerSide winner)
         {
-            if (winner != null)
-            {
-                this.CascadeAnimator.TextString = $"{PersistentGameConfiguration.Singleton.GetPlayerProfile(winner).PlayerName} WINS!";
-                this.CascadeAnimator.EnableAnimation(this.WinnerSpeed);
-            }
-            else
-            {
-                this.CascadeAnimator.TextString = "~NO WINNER~";
-                this.CascadeAnimator.EnableAnimation(this.NoWinnerSpeed);
-            }
+            this.toggleParent.SetActive(false);
         }
     }
 }

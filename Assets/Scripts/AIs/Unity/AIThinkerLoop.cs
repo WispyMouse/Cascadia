@@ -38,7 +38,7 @@
             }
         }
 
-        private void OnTurnStarted(BoardState _, PlayerSide turn, int roundNumber)
+        private void OnTurnStarted(BoardState _, PlayerSide turn)
         {
             if (this.thinkingCoroutine != null)
             {

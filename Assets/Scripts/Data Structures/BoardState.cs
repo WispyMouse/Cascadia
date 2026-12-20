@@ -633,7 +633,7 @@
             // We certainly no longer have a winner
             this.Winner = null;
 
-            this.BoardStateEvents.OnMoveUndone?.Invoke(toRemove);
+            this.BoardStateEvents.OnMoveUndone?.Invoke(this, toRemove);
 
             // Note the most recently played move, which might now be nothing
             if (this.moveCommandsApplied.Any())
@@ -679,7 +679,7 @@
                 }
 
                 this.CurrentPlayerTurnIndex = nextProspectivePlayer;
-                this.BoardStateEvents.OnPlayerStartTurn?.Invoke(this, this.CurrentPlayerSide, this.CurrentRound);
+                this.BoardStateEvents.OnPlayerStartTurn?.Invoke(this, this.CurrentPlayerSide);
                 break;
             }
         }
@@ -758,6 +758,12 @@
         public PlayerSide GetCoordinateOwnership(Coordinate position)
         {
             return this.spotToSideOwnership[position];
+        }
+
+        public void DeclareStartOfGame()
+        {
+            this.BoardStateEvents.OnGameStart?.Invoke(this);
+            this.BoardStateEvents.OnPlayerStartTurn?.Invoke(this, this.CurrentPlayerSide);
         }
     }
 }

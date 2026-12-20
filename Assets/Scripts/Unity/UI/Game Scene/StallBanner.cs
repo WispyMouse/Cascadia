@@ -46,7 +46,7 @@
             listener.OnGameConclusion += this.Clear;
         }
 
-        public void OnTurnUpdate(BoardState currentBoardState, PlayerSide _, int roundNumber)
+        public void OnTurnUpdate(BoardState currentBoardState, PlayerSide _)
         {
             this.colorable.color = this.neutralColor;
 

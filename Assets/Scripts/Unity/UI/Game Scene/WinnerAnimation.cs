@@ -79,7 +79,7 @@
             }
         }
 
-        public void ClearWinner(MoveCommandConsequences _)
+        public void ClearWinner(BoardState newState, MoveCommandConsequences _)
         {
             this.animationParent.SetActive(false);
         }

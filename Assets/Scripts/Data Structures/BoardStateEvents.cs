@@ -8,7 +8,7 @@
         public delegate void OnGameStartDelegate(BoardState boardState);
         public OnGameStartDelegate OnGameStart;
 
-        public delegate void PlayerSideTurnDelegate(BoardState boardState, PlayerSide turn, int roundNumber);
+        public delegate void PlayerSideTurnDelegate(BoardState boardState, PlayerSide turn);
         public PlayerSideTurnDelegate OnPlayerStartTurn;
         public delegate void PlayerSideDelegate(PlayerSide turn);
         public PlayerSideDelegate OnPlayerMadeMove;
@@ -19,7 +19,7 @@
         /// </summary>
         public PlayerSideDelegate OnPlayerRestored;
 
-        public delegate void OnMoveUndoneDelegate(MoveCommandConsequences undone);
+        public delegate void OnMoveUndoneDelegate(BoardState newState, MoveCommandConsequences undone);
         public OnMoveUndoneDelegate OnMoveUndone;
 
         public delegate void OnGameConclusionDelegate(PlayerSide winner);

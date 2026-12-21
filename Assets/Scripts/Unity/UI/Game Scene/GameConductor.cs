@@ -23,11 +23,7 @@
         [SerializeReference]
         private GameplayGridPainter gridPainter;
         [SerializeReference]
-        private ScoreBoard scoreBoard;
-        [SerializeReference]
         private GameObject noMoreMovesPanel;
-        [SerializeReference]
-        private WinnerBannerShower winnerBannerIconShower;
         [SerializeReference]
         private GameObject rewindButtonHolder;
 
@@ -87,7 +83,6 @@
 
             this.rewindButtonHolder.SetActive(false);
             this.noMoreMovesPanel.SetActive(false);
-            this.winnerBannerIconShower.HideBanner();
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
             this.boardGameListener.RegisterNewBoardStateEvents(this.CurrentBoardState.BoardStateEvents);
@@ -175,10 +170,6 @@
 
             PlayerProfile player = PersistentGameConfiguration.Singleton.GetPlayerProfile(winner);
 
-            this.winnerBannerIconShower.ShowPlayerVictoryBanner(player);
-
-            this.scoreBoard.AddToScoreboard(player);
-
             // If the player won a "challenge", we should save that progress and visualize it
             if (this.canAwardChallengeWin && PersistentGameConfiguration.Singleton.ChallengeIsSet
                 && winner != null && winner.PlayerProfileIndex == 0)
@@ -202,13 +193,6 @@
         public int Rewind(bool forceRewindToPlayer = false)
         {
             int turnsRewound = 0;
-
-            // If this undid a win, we should remove the "recent wint" entry because this game has been undone
-            if (this.CurrentBoardState.CurrentGameState == BoardState.GameStateEnum.End && this.CurrentBoardState.Winner != null)
-            {
-                this.winnerBannerIconShower.HideBanner();
-                this.scoreBoard.RemoveRecentWin();
-            }
 
             // With forceRewindToPlayer, rewind until we reach the last human move, or the beginning of the game.
             // With the flag off, rewind one move at a time, even if the destination would be an AI

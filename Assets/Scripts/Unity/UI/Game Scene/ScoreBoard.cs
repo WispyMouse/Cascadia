@@ -1,46 +1,81 @@
 ﻿namespace Cascadia.Unity.UI.GameScene
 {
     using System.Threading.Tasks;
+    using Cascadia.DataStructures;
     using UnityEngine;
     using UnityEngine.UI;
 
     public class ScoreBoard : MonoBehaviour
     {
-        public Image WinnerIconImage;
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener boardGameListener;
 
-        public Transform WinnerIconHolder;
+        [Header("Internal Components")]
+        [SerializeReference]
+        private Transform winnerIconHolder;
+
+        [Header("Prefabs")]
+        [SerializeReference]
+        private Image winnerIconImage;
 
         private int maxDisplayedWins { get; set; } = 9;
+        private bool canUndoVictory { get; set; } = false;
 
         private void Awake()
         {
-            for (int ii = this.WinnerIconHolder.childCount - 1; ii >= 0; ii--)
+            for (int ii = this.winnerIconHolder.childCount - 1; ii >= 0; ii--)
             {
-                Destroy(this.WinnerIconHolder.GetChild(ii).gameObject);
-            }
-        }
-
-        public void AddToScoreboard(PlayerProfile winner)
-        {
-            if (this.WinnerIconHolder.childCount >= this.maxDisplayedWins)
-            {
-                Destroy(this.WinnerIconHolder.GetChild(0).gameObject);
+                Destroy(this.winnerIconHolder.GetChild(ii).gameObject);
             }
 
-            Image newImage = Instantiate(this.WinnerIconImage, this.WinnerIconHolder);
-            winner.AssignSpriteWhenReady(newImage);
+            this.boardGameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
         }
 
-        public void RemoveRecentWin()
+        private void RegisterCallbacks(BoardStateEvents events)
         {
-            int childCount = this.WinnerIconHolder.childCount;
+            events.OnGameConclusion += this.AddToScoreboard;
+            events.OnMoveUndone += this.RemoveRecentWin;
+        }
+
+        public void AddToScoreboard(PlayerSide winner)
+        {
+            if (this.winnerIconHolder.childCount >= this.maxDisplayedWins)
+            {
+                Destroy(this.winnerIconHolder.GetChild(0).gameObject);
+            }
+
+            // Must have been a draw
+            if (winner == null)
+            {
+                return;
+            }
+
+            this.canUndoVictory = true;
+
+            Image newImage = Instantiate(this.winnerIconImage, this.winnerIconHolder);
+            PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(winner);
+            profile.AssignSpriteWhenReady(newImage);
+            this.canUndoVictory = true;
+        }
+
+        public void RemoveRecentWin(BoardState newState, MoveCommandConsequences undone)
+        {
+            if (!this.canUndoVictory)
+            {
+                return;
+            }
+
+            int childCount = this.winnerIconHolder.childCount;
 
             if (childCount == 0)
             {
                 return;
             }
 
-            Destroy(this.WinnerIconHolder.GetChild(childCount - 1).gameObject);
+            this.canUndoVictory = false;
+
+            Destroy(this.winnerIconHolder.GetChild(childCount - 1).gameObject);
         }
     }
 }

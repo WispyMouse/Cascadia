@@ -7,9 +7,9 @@
 
     public class WinnerBannerShower : MonoBehaviour
     {
-        [Header("Scene Managers")]
+        [Header("Scriptable Objects")]
         [SerializeReference]
-        private GameConductor gameConductor;
+        private BoardGameListener boardGameListener;
 
         [Header("Internal Components")]
         [SerializeReference]
@@ -24,14 +24,16 @@
         private void Awake()
         {
             this.HideBanner();
-            this.gameConductor.OnGameRestarted += this.OnBoardStateReset;
+
+            this.boardGameListener.OnCurrentEventsChanged += this.RegisterCallbacks;
         }
 
-        public void OnBoardStateReset(BoardState newBoardState)
+        public void RegisterCallbacks(BoardStateEvents newEvents)
         {
             this.HideBanner();
-            newBoardState.BoardStateEvents.OnGameConclusion += this.OnBoardGameConclusion;
-            newBoardState.BoardStateEvents.OnMoveUndone += this.OnUndo;
+
+            newEvents.OnGameConclusion += this.OnBoardGameConclusion;
+            newEvents.OnMoveUndone += this.OnUndo;
         }
 
         private void OnBoardGameConclusion(PlayerSide winner)

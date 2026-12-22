@@ -11,6 +11,7 @@
         public delegate void PlayerMoveDelegate(PlayerSide turn, MoveCommandConsequences applied);
         public delegate void PlayerSideDelegate(PlayerSide turn);
         public delegate void OnMoveUndoneDelegate(BoardState newState, MoveCommandConsequences undone);
+        public delegate void ConnectionMadeDelegate(CellsConnection connection, PlayerSide side);
 
         public OnGameStartDelegate OnGameStart;
         public PlayerSideTurnDelegate OnPlayerStartTurn;
@@ -22,5 +23,6 @@
         /// Probably because of an undo action.
         /// </summary>
         public PlayerMoveDelegate OnPlayerRestored;
+        public ConnectionMadeDelegate OnConnectionMade;
     }
 }

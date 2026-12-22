@@ -29,17 +29,9 @@
         [SerializeReference]
         private BoardGameListener boardGameListener;
 
-        [Header("Prefabs")]
-        [SerializeReference]
-        private LineRenderer lineRendererPF;
-
         public bool GameConductorWarmedUp { get; private set; } = false;
 
         public IReadOnlyDictionary<Coordinate, GameCellRenderer> PositionsToCells { get; set; } = new Dictionary<Coordinate, GameCellRenderer>();
-
-
-        private List<LineRenderer> solutionLineRenderers { get; set; } = new List<LineRenderer>();
-        private Dictionary<CellsConnection, LineRenderer> connectionToRenderer { get; set; } = new Dictionary<CellsConnection, LineRenderer>();
 
         public BoardState CurrentBoardState { get; set; }
 
@@ -67,18 +59,6 @@
 
         public void ResetGame()
         {
-            for (int ii = this.solutionLineRenderers.Count - 1; ii >= 0; ii--)
-            {
-                Destroy(this.solutionLineRenderers[ii].gameObject);
-            }
-
-            // TODO: This is a LOT of UI code tied in directly with the point of user input!
-            // We should get as many of these to be off of the GameConductor as possible, and instead
-            // THEY subscribe to THIS. As is, every new module is being added *here*
-            // Instead, we should fire an event that indicates the show has started, or something
-            this.solutionLineRenderers.Clear();
-            this.connectionToRenderer.Clear();
-
             this.rewindButtonHolder.SetActive(false);
             this.noMoreMovesPanel.SetActive(false);
 
@@ -131,8 +111,6 @@
 
             foreach (CellsConnection solution in consequences.ConnectionsMade)
             {
-                this.DrawLineBetween(solution, player);
-
                 foreach (Coordinate curCell in solution.Cells)
                 {
                     this.PositionsToCells[curCell].SetHighlightStatus(true);
@@ -143,17 +121,6 @@
             this.rewindButtonHolder.SetActive(true);
 
             toChoose.SetHighlightStatus(true);
-        }
-
-        public void DrawLineBetween(CellsConnection connection, PlayerProfile faction)
-        {
-            LineRenderer newRenderer = Instantiate(this.lineRendererPF);
-            newRenderer.SetPosition(0, this.PositionsToCells[connection.Root].transform.position + (Vector3.back * 5f));
-            newRenderer.SetPosition(1, this.PositionsToCells[connection.Tail].transform.position + (Vector3.back * 5f));
-            newRenderer.startColor = faction.KnockoutColor;
-            newRenderer.endColor = faction.KnockoutColor;
-            this.solutionLineRenderers.Add(newRenderer);
-            this.connectionToRenderer.Add(connection, newRenderer);
         }
 
         public async Awaitable DeclarePlayerVictorious(PlayerSide winner)
@@ -197,14 +164,6 @@
             {
                 MoveCommandConsequences undoneCommand = this.CurrentBoardState.ReversePreviousMoveCommand();
                 turnsRewound++;
-
-                foreach (CellsConnection connectionToRemove in undoneCommand.ConnectionsMade)
-                {
-                    LineRenderer renderer = this.connectionToRenderer[connectionToRemove];
-                    this.connectionToRenderer.Remove(connectionToRemove);
-                    this.solutionLineRenderers.Remove(renderer);
-                    Destroy(renderer.gameObject);
-                }
 
                 this.PositionsToCells[undoneCommand.FromCommand.Position].Clear();
 

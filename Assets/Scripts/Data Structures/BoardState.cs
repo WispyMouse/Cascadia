@@ -266,6 +266,8 @@
                     }
                     existingConnections.Add(connection);
                 }
+
+                this.BoardStateEvents.OnConnectionMade?.Invoke(connection, toApply.Side);
             }
 
             this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide, consequences);

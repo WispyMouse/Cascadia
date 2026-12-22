@@ -15,8 +15,6 @@
 
     public class GameConductor : MonoBehaviour
     {
-        public delegate void OnGameRestartedDelegate(BoardState newBoard);
-
         [Header("Scene Managers")]
         [SerializeReference]
         private Camera clickCamera;
@@ -31,14 +29,14 @@
         [SerializeReference]
         private BoardGameListener boardGameListener;
 
-        [Header("Public Properties")]
+        [Header("Prefabs")]
+        [SerializeReference]
+        private LineRenderer lineRendererPF;
+
         public bool GameConductorWarmedUp { get; private set; } = false;
-        public OnGameRestartedDelegate OnGameRestarted { get; set; }
 
         public IReadOnlyDictionary<Coordinate, GameCellRenderer> PositionsToCells { get; set; } = new Dictionary<Coordinate, GameCellRenderer>();
 
-        [SerializeReference]
-        private LineRenderer lineRendererPF;
 
         private List<LineRenderer> solutionLineRenderers { get; set; } = new List<LineRenderer>();
         private Dictionary<CellsConnection, LineRenderer> connectionToRenderer { get; set; } = new Dictionary<CellsConnection, LineRenderer>();
@@ -85,7 +83,6 @@
             this.noMoreMovesPanel.SetActive(false);
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
-            this.boardGameListener.RegisterNewBoardStateEvents(this.CurrentBoardState.BoardStateEvents);
 
             foreach (PlayerProfile curProfile in PersistentGameConfiguration.Singleton.Players)
             {
@@ -100,7 +97,7 @@
             this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
 
-            this.OnGameRestarted?.Invoke(this.CurrentBoardState);
+            this.boardGameListener.RegisterNewBoardStateEvents(this.CurrentBoardState.BoardStateEvents);
             this.CurrentBoardState.DeclareStartOfGame();
         }
 

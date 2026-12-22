@@ -32,12 +32,12 @@
         private void Awake()
         {
             this.animationParent.SetActive(false);
-            this.gameConductor.OnGameRestarted += this.OnBoardStateReset;
         }
 
         public void OnBoardStateReset(BoardState newBoardState)
         {
             this.animationParent.SetActive(false);
+
             newBoardState.BoardStateEvents.OnGameConclusion += this.DeclareWinner;
             newBoardState.BoardStateEvents.OnMoveUndone += this.ClearWinner;
         }

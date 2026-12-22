@@ -84,12 +84,12 @@
             this.entries[playerSide.TurnOrderIndex].MarkKnockout();
         }
 
-        public void UpdateCascadeFromMove(PlayerSide played, MoveCommandConsequences move)
+        public void UpdateCascadeFromMove(BoardState newState, PlayerSide played, MoveCommandConsequences move)
         {
             this.SetCascade(played, move.ConnectionsMade.Count);
         }
 
-        public void KnockOutFromMove(PlayerSide _, MoveCommandConsequences consequences)
+        public void KnockOutFromMove(BoardState _, PlayerSide __, MoveCommandConsequences consequences)
         {
             foreach (PlayerSide playerSideRemoved in consequences.PlayerSidesRemoved)
             {
@@ -98,7 +98,7 @@
             }
         }
 
-        public void ConsiderRestore(PlayerSide sideToRestore, MoveCommandConsequences undoneCommand)
+        public void ConsiderRestore(BoardState newState, PlayerSide sideToRestore, MoveCommandConsequences undoneCommand)
         {
             foreach (PlayerSide curPlayer in undoneCommand.PlayerSidesRemoved)
             {

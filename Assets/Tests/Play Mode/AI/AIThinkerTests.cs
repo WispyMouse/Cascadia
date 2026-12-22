@@ -175,7 +175,7 @@
                     float waitingTimeLeft = 2f;
                     bool turnTaken = false;
 
-                    void markTurnTaken(PlayerSide playerSide, MoveCommandConsequences _)
+                    void markTurnTaken(BoardState newState, PlayerSide playerSide, MoveCommandConsequences _)
                     {
                         Assert.AreEqual(coordinateBySide.Side, playerSide.PlayerProfileIndex, $"Move {ii}, The expected move should have acted");
                         turnTaken = true;
@@ -274,7 +274,7 @@
                     float waitingTimeLeft = 1f;
                     bool turnTaken = false;
 
-                    void markTurnTaken(PlayerSide playerSide, MoveCommandConsequences _)
+                    void markTurnTaken(BoardState newState, PlayerSide playerSide, MoveCommandConsequences _)
                     {
                         Assert.AreEqual(coordinateBySide.Side, playerSide.PlayerProfileIndex, $"Move {ii}, The expected move should have acted");
                         turnTaken = true;

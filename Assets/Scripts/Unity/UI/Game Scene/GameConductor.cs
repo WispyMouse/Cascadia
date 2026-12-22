@@ -21,8 +21,6 @@
     {
         [Header("Scene Managers")]
         [SerializeReference]
-        private GameObject noMoreMovesPanel;
-        [SerializeReference]
         private GameplayGridPainter gridPainter;
 
         [Header("Scriptable Objects")]
@@ -57,8 +55,6 @@
 
         public void ResetGame()
         {
-            this.noMoreMovesPanel.SetActive(false);
-
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
 
             foreach (PlayerProfile curProfile in PersistentGameConfiguration.Singleton.Players)
@@ -121,7 +117,6 @@
             if (winner == null)
             {
                 // If there are no more moves possible, the game is over! Tough luck, everyone.
-                this.noMoreMovesPanel.SetActive(true);
                 return;
             }
 
@@ -168,9 +163,6 @@
                     break;
                 }
             }
-
-            // Can't have a winner anymore; the game is no longer over, if it was
-            this.noMoreMovesPanel.SetActive(false);
 
             foreach (ICellRenderer curCell in this.gridPainter.PositionToCell.Values)
             {

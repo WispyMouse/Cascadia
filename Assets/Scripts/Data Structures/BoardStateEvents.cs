@@ -8,10 +8,11 @@
         public delegate void OnGameStartDelegate(BoardState boardState);
 
         public delegate void PlayerSideTurnDelegate(BoardState boardState, PlayerSide turn);
-        public delegate void PlayerMoveDelegate(PlayerSide turn, MoveCommandConsequences applied);
+        public delegate void PlayerMoveDelegate(BoardState newState, PlayerSide turn, MoveCommandConsequences applied);
         public delegate void PlayerSideDelegate(PlayerSide turn);
         public delegate void OnMoveUndoneDelegate(BoardState newState, MoveCommandConsequences undone);
         public delegate void ConnectionMadeDelegate(CellsConnection connection, PlayerSide side);
+        public delegate void OnNoMovesRemainingDelegate();
 
         public OnGameStartDelegate OnGameStart;
         public PlayerSideTurnDelegate OnPlayerStartTurn;
@@ -24,5 +25,6 @@
         /// </summary>
         public PlayerMoveDelegate OnPlayerRestored;
         public ConnectionMadeDelegate OnConnectionMade;
+        public OnNoMovesRemainingDelegate OnNoMovesRemaining;
     }
 }

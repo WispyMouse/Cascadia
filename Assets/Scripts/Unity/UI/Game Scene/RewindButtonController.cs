@@ -39,7 +39,7 @@
             this.rewindButtonToggleOff.SetActive(!moveRemaining);
         }
 
-        public void OnPlayerMadeMove(PlayerSide turn, MoveCommandConsequences applied)
+        public void OnPlayerMadeMove(BoardState newState, PlayerSide turn, MoveCommandConsequences applied)
         {
             // A move was made; we're definitely supposed to show the rewind button now
             this.rewindButtonToggleOn.SetActive(true);

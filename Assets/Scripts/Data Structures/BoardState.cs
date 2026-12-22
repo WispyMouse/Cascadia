@@ -270,7 +270,7 @@
                 this.BoardStateEvents.OnConnectionMade?.Invoke(connection, toApply.Side);
             }
 
-            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this.CurrentPlayerSide, consequences);
+            this.BoardStateEvents.OnPlayerMadeMove?.Invoke(this, this.CurrentPlayerSide, consequences);
 
             // Removed knocked out players, and consider end game state
             if (consequences.PlayerSidesRemoved.Any())
@@ -331,7 +331,10 @@
 
                         this.Winner = this.playerOrder[turnIndex];
                     }
-
+                }
+                else
+                {
+                    this.BoardStateEvents.OnNoMovesRemaining?.Invoke();
                 }
 
                 this.BoardStateEvents.OnGameConclusion?.Invoke(this.Winner);
@@ -605,7 +608,7 @@
             foreach (PlayerSide playerSideRemovedToRestore in toRemove.PlayerSidesRemoved)
             {
                 this.PlayerSidesStillInGame.Add(playerSideRemovedToRestore);
-                this.BoardStateEvents.OnPlayerRestored?.Invoke(playerSideRemovedToRestore, toRemove);
+                this.BoardStateEvents.OnPlayerRestored?.Invoke(this, playerSideRemovedToRestore, toRemove);
             }
 
             // Remove any added connection

@@ -10,7 +10,7 @@
     {
         [Header("Scene Managers")]
         [SerializeReference]
-        private GameConductor conductor;
+        private GameplayGridPainter gridPainter;
 
         [Header("Scriptable Objects")]
         [SerializeReference]
@@ -20,10 +20,8 @@
         [SerializeReference]
         private LineRenderer lineRendererPF;
 
-
         private List<LineRenderer> solutionLineRenderers { get; set; } = new List<LineRenderer>();
         private Dictionary<CellsConnection, LineRenderer> connectionToRenderer { get; set; } = new Dictionary<CellsConnection, LineRenderer>();
-
 
         private void Awake()
         {
@@ -49,8 +47,8 @@
             PlayerProfile profile = PersistentGameConfiguration.Singleton.GetPlayerProfile(side);
 
             LineRenderer newRenderer = Instantiate(this.lineRendererPF);
-            newRenderer.SetPosition(0, this.conductor.PositionsToCells[connection.Root].transform.position + (Vector3.back * 5f));
-            newRenderer.SetPosition(1, this.conductor.PositionsToCells[connection.Tail].transform.position + (Vector3.back * 5f));
+            newRenderer.SetPosition(0, this.gridPainter.PositionToCell[connection.Root].transform.position + (Vector3.back * 5f));
+            newRenderer.SetPosition(1, this.gridPainter.PositionToCell[connection.Tail].transform.position + (Vector3.back * 5f));
             newRenderer.startColor = profile.KnockoutColor;
             newRenderer.endColor = profile.KnockoutColor;
             this.solutionLineRenderers.Add(newRenderer);

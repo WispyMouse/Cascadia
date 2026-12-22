@@ -8,6 +8,10 @@
 
     public class GameplayGridPainter : GridPainter<GameCellRenderer>
     {
+        [Header("Scriptable Objects")]
+        [SerializeReference]
+        private BoardGameListener listener;
+
         [Header("Scene Managers")]
         [SerializeReference]
         private Camera gridCamera;
@@ -25,6 +29,16 @@
         private float distanceBetweenCells = 1;
 
         private Dictionary<Coordinate, GameCellRenderer> cells { get; set; } = new();
+
+        private void Awake()
+        {
+            this.listener.OnCurrentEventsChanged += this.RegisterCallbacks;
+        }
+
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnGameStart += state => this.Paint(state.BasedOnConfiguration);
+        }
 
         public override void Paint(GameConfiguration configuration)
         {

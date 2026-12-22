@@ -3683,10 +3683,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091c90ad5b5a69343bc08fb3416784a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameConductor
-  clickCamera: {fileID: 519420031}
-  gridPainter: {fileID: 1894085269}
   noMoreMovesPanel: {fileID: 1107159041}
   rewindButtonHolder: {fileID: 1858393080}
+  gridPainter: {fileID: 1894085269}
   boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
 --- !u!4 &1339510087
 Transform:
@@ -4887,7 +4886,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cd462ddf0ed7ac41ad05ecdb13e8b00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.LineRendererManager
-  conductor: {fileID: 1339510086}
+  gridPainter: {fileID: 1894085269}
   boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   lineRendererPF: {fileID: 8150672129194225867, guid: 5d608d5c55c05544b9687cafc4e5d28c, type: 3}
 --- !u!4 &1845486629
@@ -5243,6 +5242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.GameplayGridPainter
   gridParent: {fileID: 1894085268}
+  listener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   gridCamera: {fileID: 519420031}
   cellPF: {fileID: 2686147493415156260, guid: dd69e85feb4420a479d8e933ba4c0f8a, type: 3}
   orthographicSizeBase: 1.1

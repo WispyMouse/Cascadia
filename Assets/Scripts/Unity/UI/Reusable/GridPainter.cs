@@ -16,37 +16,37 @@
         private Transform gridParent;
 
         protected List<TCell> InstantiatedCells { get; set; } = new List<TCell>();
+        public IReadOnlyDictionary<Coordinate, TCell> PositionToCell => this.positionToCell;
+        private Dictionary<Coordinate, TCell> positionToCell { get; set; } = new Dictionary<Coordinate, TCell>();
 
-        public virtual void Paint(GameConfiguration configuration)
+        public virtual void Paint(GameConfiguration gameConfiguration)
         {
-            Dictionary<Coordinate, TCell> cells = new(configuration.MaximumDimensions);
-
             this.Clear();
 
-            float xOffset = configuration.Width / 2f;
-            float yOffset = configuration.Height / 2f;
+            float xOffset = gameConfiguration.Width / 2f;
+            float yOffset = gameConfiguration.Height / 2f;
 
-            for (int xx = 0; xx < configuration.Width; xx++)
+            for (int xx = 0; xx < gameConfiguration.Width; xx++)
             {
-                for (int yy = 0; yy < configuration.Height; yy++)
+                for (int yy = 0; yy < gameConfiguration.Height; yy++)
                 {
                     Coordinate position = new(xx, yy);
 
                     // If this isn't a square map, only consider painting coordinates that are part of the map
-                    if (!configuration.IsSquare && !configuration.AllCoordinates.Contains(position))
+                    if (!gameConfiguration.IsSquare && !gameConfiguration.AllCoordinates.Contains(position))
                     {
                         continue;
                     }
 
-                    if (cells.ContainsKey(position))
+                    if (positionToCell.ContainsKey(position))
                     {
                         Debug.LogError($"Attempted to place unexpected extra coordinate {position}.");
                     }
 
                     TCell newCell = Instantiate(this.GetCellPF().SelfGameObject, this.gridParent).GetComponent<TCell>();
-                    this.SetNewCellPosition(newCell, position, configuration);
+                    this.SetNewCellPosition(newCell, position, gameConfiguration);
                     this.InstantiatedCells.Add(newCell);
-                    cells.Add(position, newCell);
+                    this.positionToCell.Add(position, newCell);
                 }
             }
         }
@@ -61,6 +61,7 @@
                 Destroy(this.InstantiatedCells[ii].SelfGameObject);
             }
             this.InstantiatedCells.Clear();
+            this.positionToCell.Clear();
         }
     }
 }

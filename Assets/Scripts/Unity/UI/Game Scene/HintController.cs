@@ -12,7 +12,7 @@
 
         [Header("Scene Managers")]
         [SerializeReference]
-        private GridPainter<GameCellRenderer> gridPainter;
+        private GameplayGridPainter gridPainter;
         [SerializeReference]
         private GameConductor gameConductor;
 
@@ -35,7 +35,7 @@
         public void ShowHints(PlayerSide side)
         {
             // TODO HACK: Find better way to reference the drawn cells
-            foreach (GameCellRenderer cell in this.gameConductor.PositionsToCells.Values)
+            foreach (GameCellRenderer cell in this.gridPainter.PositionToCell.Values)
             {
                 cell.SetHint(0);
 
@@ -51,7 +51,7 @@
 
         public void HideHints()
         {
-            foreach (GameCellRenderer cell in this.gameConductor.PositionsToCells.Values)
+            foreach (GameCellRenderer cell in this.gridPainter.PositionToCell.Values)
             {
                 cell.SetHint(0);
             }

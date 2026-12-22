@@ -13,25 +13,25 @@
     using UnityEngine.SceneManagement;
     using UnityEngine.UI;
 
+    /// <summary>
+    /// The GameConductor is responsible for *starting* and *restarting* games,
+    /// as well as handling player input by callable functions.
+    /// </summary>
     public class GameConductor : MonoBehaviour
     {
         [Header("Scene Managers")]
         [SerializeReference]
-        private Camera clickCamera;
-        [SerializeReference]
-        private GameplayGridPainter gridPainter;
-        [SerializeReference]
         private GameObject noMoreMovesPanel;
         [SerializeReference]
         private GameObject rewindButtonHolder;
+        [SerializeReference]
+        private GameplayGridPainter gridPainter;
 
         [Header("Scriptable Objects")]
         [SerializeReference]
         private BoardGameListener boardGameListener;
 
         public bool GameConductorWarmedUp { get; private set; } = false;
-
-        public IReadOnlyDictionary<Coordinate, GameCellRenderer> PositionsToCells { get; set; } = new Dictionary<Coordinate, GameCellRenderer>();
 
         public BoardState CurrentBoardState { get; set; }
 
@@ -71,9 +71,6 @@
 
             this.CurrentBoardState.BoardStateEvents.OnGameConclusion += async player => { await this.DeclarePlayerVictorious(player); };
 
-            this.gridPainter.Paint(PersistentGameConfiguration.Singleton.GameConfiguration);
-            this.PositionsToCells = this.gridPainter.PositionToCells;
-
             this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
 
@@ -81,7 +78,7 @@
             this.CurrentBoardState.DeclareStartOfGame();
         }
 
-        public void ChooseCell(Coordinate toChoose) => this.ChooseCell(this.PositionsToCells[toChoose]);
+        public void ChooseCell(Coordinate toChoose) => this.ChooseCell(this.gridPainter.PositionToCells[toChoose]);
 
         public void ChooseCell(GameCellRenderer toChoose)
         {
@@ -98,7 +95,7 @@
                 return;
             }
 
-            foreach (GameCellRenderer curCell in this.PositionsToCells.Values)
+            foreach (GameCellRenderer curCell in this.gridPainter.PositionToCell.Values)
             {
                 curCell.SetHighlightStatus(false);
             }
@@ -113,7 +110,7 @@
             {
                 foreach (Coordinate curCell in solution.Cells)
                 {
-                    this.PositionsToCells[curCell].SetHighlightStatus(true);
+                    this.gridPainter.PositionToCell[curCell].SetHighlightStatus(true);
                 }
             }
 
@@ -165,7 +162,7 @@
                 MoveCommandConsequences undoneCommand = this.CurrentBoardState.ReversePreviousMoveCommand();
                 turnsRewound++;
 
-                this.PositionsToCells[undoneCommand.FromCommand.Position].Clear();
+                this.gridPainter.PositionToCell[undoneCommand.FromCommand.Position].Clear();
 
                 // When we reach a non-ai human player, stop
                 // This way we'll "undo" AI turns until we paint over them.
@@ -179,7 +176,7 @@
             // Can't have a winner anymore; the game is no longer over, if it was
             this.noMoreMovesPanel.SetActive(false);
 
-            foreach (ICellRenderer curCell in this.PositionsToCells.Values)
+            foreach (ICellRenderer curCell in this.gridPainter.PositionToCell.Values)
             {
                 curCell.SetHighlightStatus(false);
             }
@@ -189,11 +186,11 @@
             MoveCommandConsequences? latestCommand = this.CurrentBoardState.LastPlay;
             if (latestCommand.HasValue)
             {
-                this.PositionsToCells[latestCommand.Value.FromCommand.Position].SetHighlightStatus(true);
+                this.gridPainter.PositionToCell[latestCommand.Value.FromCommand.Position].SetHighlightStatus(true);
 
                 foreach (Coordinate curCoordinate in latestCommand.Value.ConnectionsMade.SelectMany(x => x.Cells))
                 {
-                    this.PositionsToCells[curCoordinate].SetHighlightStatus(true);
+                    this.gridPainter.PositionToCell[curCoordinate].SetHighlightStatus(true);
                 }
             }
 

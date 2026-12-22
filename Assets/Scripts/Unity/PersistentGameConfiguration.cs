@@ -44,7 +44,7 @@
 #if UNITY_INCLUDE_TESTS
                 .4f;
 #else
-                return 1f;
+                1f;
 #endif
 
         public IReadOnlyList<PlayerProfile> Players => this.players;

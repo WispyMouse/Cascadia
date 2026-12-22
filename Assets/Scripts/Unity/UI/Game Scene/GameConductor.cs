@@ -23,8 +23,6 @@
         [SerializeReference]
         private GameObject noMoreMovesPanel;
         [SerializeReference]
-        private GameObject rewindButtonHolder;
-        [SerializeReference]
         private GameplayGridPainter gridPainter;
 
         [Header("Scriptable Objects")]
@@ -59,7 +57,6 @@
 
         public void ResetGame()
         {
-            this.rewindButtonHolder.SetActive(false);
             this.noMoreMovesPanel.SetActive(false);
 
             this.CurrentBoardState = new BoardState(PersistentGameConfiguration.Singleton.GameConfiguration);
@@ -115,7 +112,6 @@
             }
 
             this.CurrentBoardState.ApplyMoveCommand(command);
-            this.rewindButtonHolder.SetActive(true);
 
             toChoose.SetHighlightStatus(true);
         }

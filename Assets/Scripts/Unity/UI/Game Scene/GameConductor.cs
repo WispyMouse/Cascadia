@@ -19,19 +19,18 @@
     /// </summary>
     public class GameConductor : MonoBehaviour
     {
-        [Header("Scene Managers")]
-        [SerializeReference]
-        private GameplayGridPainter gridPainter;
-
         [Header("Scriptable Objects")]
         [SerializeReference]
         private BoardGameListener boardGameListener;
+
+        [Header("Scene Managers")]
+        [SerializeReference]
+        private GameplayGridPainter gridPainter;
 
         public bool GameConductorWarmedUp { get; private set; } = false;
 
         public BoardState CurrentBoardState { get; set; }
 
-        private bool canAwardChallengeWin { get; set; } = true;
 
         public async Awaitable Start()
         {
@@ -62,9 +61,6 @@
                 this.CurrentBoardState.GetPlayerSideForProfileIndex(curProfile.Index).IsAI = curProfile.IsAI;
             }
 
-            this.CurrentBoardState.BoardStateEvents.OnGameConclusion += async player => { await this.DeclarePlayerVictorious(player); };
-
-            this.canAwardChallengeWin = true;
             this.GameConductorWarmedUp = true;
 
             this.boardGameListener.RegisterNewBoardStateEvents(this.CurrentBoardState.BoardStateEvents);
@@ -110,25 +106,6 @@
             this.CurrentBoardState.ApplyMoveCommand(command);
 
             toChoose.SetHighlightStatus(true);
-        }
-
-        public async Awaitable DeclarePlayerVictorious(PlayerSide winner)
-        {
-            if (winner == null)
-            {
-                // If there are no more moves possible, the game is over! Tough luck, everyone.
-                return;
-            }
-
-            PlayerProfile player = PersistentGameConfiguration.Singleton.GetPlayerProfile(winner);
-
-            // If the player won a "challenge", we should save that progress and visualize it
-            if (this.canAwardChallengeWin && PersistentGameConfiguration.Singleton.ChallengeIsSet
-                && winner != null && winner.PlayerProfileIndex == 0)
-            {
-                this.canAwardChallengeWin = false;
-                await SaveGameManager.Singleton.SaveChallengeWin(PersistentGameConfiguration.Singleton.CurrentChallenge);
-            }
         }
 
         public void MainMenu() => SceneManager.LoadScene(0);

@@ -14,6 +14,10 @@
         [SerializeReference]
         private BoardGameListener gameListener;
 
+        [Header("Scene Managers")]
+        [SerializeReference]
+        AwardWatcher awardWatcher;
+
         [Header("Internal Components")]
         [SerializeReference]
         private Transform bannerParent;
@@ -32,11 +36,6 @@
             this.bannerParent.gameObject.SetActive(false);
         }
 
-        private void RegisterCallbacks(BoardStateEvents events)
-        {
-            events.OnGameConclusion += this.UpdateIcon;
-        }
-
         private void Start()
         {
             if (!PersistentGameConfiguration.Singleton.ChallengeIsSet)
@@ -44,9 +43,16 @@
                 this.bannerParent.gameObject.SetActive(false);
                 return;
             }
+
+            this.awardWatcher.OnChallengeReward += async () => await this.UpdateIcon();
         }
 
-        private async void UpdateIcon(PlayerSide _)
+        private void RegisterCallbacks(BoardStateEvents events)
+        {
+            events.OnGameStart += this.Hide;
+        }
+
+        private async Awaitable UpdateIcon()
         {
             if (!PersistentGameConfiguration.Singleton.ChallengeIsSet)
             {
@@ -71,6 +77,11 @@
                 int clampedIndex = Math.Min(clearCount - 1, this.clearSprites.Count);
                 this.award.sprite = this.clearSprites[clampedIndex];
             }
+        }
+
+        private void Hide(BoardState _)
+        {
+            this.bannerParent.gameObject.SetActive(false);
         }
     }
 }

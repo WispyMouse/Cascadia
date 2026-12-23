@@ -537,7 +537,6 @@ GameObject:
   - component: {fileID: 487968481}
   - component: {fileID: 487968483}
   - component: {fileID: 487968482}
-  - component: {fileID: 487968484}
   m_Layer: 5
   m_Name: Challenge Banner
   m_TagString: Untagged
@@ -604,26 +603,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 487968480}
   m_CullTransparentMesh: 1
---- !u!114 &487968484
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 487968480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abbe6105ae15c854a8efac1858303143, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.ChallengeBanner
-  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
-  bannerParent: {fileID: 487968481}
-  award: {fileID: 1962995607}
-  challengeTitle: {fileID: 2065211476}
-  clearSprites:
-  - {fileID: 2111727716445480112, guid: 20ebd4171c57791458ae7031ef54ed3c, type: 3}
-  - {fileID: -4161280609430139373, guid: 4a1a56766b267e6458f08c86ace28147, type: 3}
-  - {fileID: 6976136930249556005, guid: 255177c480138de409ff25579faf4611, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2209,8 +2188,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 25}
-  m_SizeDelta: {x: 0, y: 30}
+  m_AnchoredPosition: {x: 0, y: 35}
+  m_SizeDelta: {x: 0, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &907875804
 MonoBehaviour:
@@ -4180,8 +4159,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091c90ad5b5a69343bc08fb3416784a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameConductor
-  gridPainter: {fileID: 1894085269}
   boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
+  gridPainter: {fileID: 1894085269}
 --- !u!4 &1339510087
 Transform:
   m_ObjectHideFlags: 0
@@ -4372,7 +4351,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -50}
+  m_SizeDelta: {x: 0, y: -40}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1447424497
 MonoBehaviour:
@@ -5184,6 +5163,73 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 25}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1820199155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1820199157}
+  - component: {fileID: 1820199156}
+  - component: {fileID: 1820199158}
+  m_Layer: 0
+  m_Name: Award Watcher
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1820199156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820199155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ae005b6ec98d8a41a1d9d402e9a620a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.AwardWatcher
+  boardGameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
+--- !u!4 &1820199157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820199155}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1820199158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820199155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abbe6105ae15c854a8efac1858303143, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cascadia.Unity.UI::Cascadia.Unity.UI.ChallengeBanner
+  gameListener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
+  awardWatcher: {fileID: 1820199156}
+  bannerParent: {fileID: 487968481}
+  award: {fileID: 1962995607}
+  challengeTitle: {fileID: 2065211476}
+  clearSprites:
+  - {fileID: 2111727716445480112, guid: 20ebd4171c57791458ae7031ef54ed3c, type: 3}
+  - {fileID: -4161280609430139373, guid: 4a1a56766b267e6458f08c86ace28147, type: 3}
+  - {fileID: 6976136930249556005, guid: 255177c480138de409ff25579faf4611, type: 3}
 --- !u!1 &1828639808
 GameObject:
   m_ObjectHideFlags: 0
@@ -5740,7 +5786,7 @@ MonoBehaviour:
   listener: {fileID: 11400000, guid: 854ebcc511e0e78408ce724c05e6ad01, type: 2}
   gridCamera: {fileID: 519420031}
   cellPF: {fileID: 2686147493415156260, guid: dd69e85feb4420a479d8e933ba4c0f8a, type: 3}
-  orthographicSizeBase: 1.1
+  orthographicSizeBase: 1.8
   orthographicSizeScalar: 0.5
   distanceBetweenCells: 1
 --- !u!1 &1962995605
@@ -6309,3 +6355,4 @@ SceneRoots:
   - {fileID: 1871086855}
   - {fileID: 859672066}
   - {fileID: 1845486629}
+  - {fileID: 1820199157}

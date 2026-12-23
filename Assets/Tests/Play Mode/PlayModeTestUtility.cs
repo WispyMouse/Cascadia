@@ -47,7 +47,7 @@
             GameConductor conductor = GameObject.FindFirstObjectByType<GameConductor>();
             while (!conductor.GameConductorWarmedUp)
             {
-                await Task.Delay(1);
+                await Awaitable.NextFrameAsync();
             }
 
             await Awaitable.NextFrameAsync();

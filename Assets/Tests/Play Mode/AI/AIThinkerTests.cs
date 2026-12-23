@@ -185,7 +185,7 @@
 
                     while (!turnTaken && waitingTimeLeft > 0)
                     {
-                        await Task.Delay(1);
+                        await Awaitable.NextFrameAsync();
                         waitingTimeLeft -= Time.deltaTime;
                     }
 
@@ -284,7 +284,7 @@
 
                     while (!turnTaken && waitingTimeLeft > 0)
                     {
-                        await Task.Delay(1);
+                        await Awaitable.NextFrameAsync();
                         waitingTimeLeft -= Time.deltaTime;
                     }
 

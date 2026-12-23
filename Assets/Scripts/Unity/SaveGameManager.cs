@@ -88,7 +88,11 @@
                 Debug.LogError($"Challenge named {challenge.ChallengeName} file name {challenge.name} does not have an identifier.");
             }
 
-            return this.activeSaveGame.GetClearCount(challenge.Identifier);
+            await this.loadSaveSemaphore.WaitAsync();
+            int clearCount = this.activeSaveGame.GetClearCount(challenge.Identifier);
+            this.loadSaveSemaphore.Release();
+
+            return clearCount;
         }
 
         public async Awaitable SaveChallengeWin(ChallengeDefinition challenge)

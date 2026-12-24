@@ -65,6 +65,11 @@
         private float curCascadeLevelVisibility { get; set; } = 0;
         private float curCascadeTimeLevel { get; set; } = 0;
 
+        private void Awake()
+        {
+            this.Clear();
+        }
+
         public void RepresentProfile(PlayerProfile toRepresent, PlayerSide side)
         {
             this.Clear();

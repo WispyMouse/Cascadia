@@ -42,6 +42,8 @@
         private TMP_Text nameText;
         [SerializeReference]
         private GameObject winnerIndicator;
+        [SerializeReference]
+        private GameObject cracks;
 
         [Header("Exposed Properties")]
         public GameObject IsCurrentTurnIndicatorPanel => this.isCurrentTurnIndicatorPanel;
@@ -92,6 +94,7 @@
             this.isNotTurnIndicator.SetActive(true);
             this.knockoutPanel.SetActive(false);
             this.winnerIndicator.SetActive(false);
+            this.cracks.SetActive(false);
         }
 
         public void SetCascade(int level)
@@ -117,6 +120,7 @@
             this.isNotTurnIndicator.SetActive(false);
             this.isCurrentTurnIndicatorArrow.SetActive(false);
             this.isCurrentTurnIndicatorPanel.SetActive(false);
+            this.cracks.SetActive(true);
 
             // There should never be an active winner indicator, representing a knocked out player
             // But just in case, let's set that inactive here
@@ -129,6 +133,7 @@
         {
             this.IsPlayerSideKnockedOut = false;
             this.knockoutPanel.SetActive(false);
+            this.cracks.SetActive(false);
             this.isNotTurnIndicator.SetActive(sideToRestore.PlayerProfileIndex != this.RepresentedProfile.Index);
 
             bool isCurrentTurn = sideToRestore.PlayerProfileIndex == this.RepresentedProfile.Index;

@@ -10,6 +10,7 @@
     using UnityEngine.ResourceManagement.AsyncOperations;
     using UnityEngine.ResourceManagement.ResourceLocations;
     using UnityEngine.U2D;
+    using static UnityEngine.Awaitable;
 
     public class SpriteLookup : MonoBehaviour
     {
@@ -19,6 +20,8 @@
         [SerializeField]
         private List<string> emojiCategoryLabels = new();
         private SemaphoreSlim spriteLoadingSemaphore { get; set; } = new SemaphoreSlim(1);
+        private Dictionary<string, Sprite[]> spriteAtlasCategoryToSprites { get; set; } = new();
+
 
         private void Awake()
         {
@@ -38,11 +41,18 @@
         public async Awaitable<IReadOnlyList<Sprite>> GetSpritesFromCategory(string category)
         {
             await this.spriteLoadingSemaphore.WaitAsync();
+            await Awaitable.MainThreadAsync();
+
+            if (this.spriteAtlasCategoryToSprites.TryGetValue(category, out Sprite[] sprites))
+            {
+                this.spriteLoadingSemaphore.Release();
+                return sprites;
+            }
 
             Debug.Log($"Category chosen: {category}", this);
 
             AsyncOperationHandle<IList<SpriteAtlas>> allAtlasWithCategory = Addressables.LoadAssetAsync<IList<SpriteAtlas>>(category);
-            await allAtlasWithCategory.Task;
+            await allAtlasWithCategory.ToAwaitable();
 
             IList<SpriteAtlas> spriteAtlases = allAtlasWithCategory.Result;
 
@@ -58,9 +68,12 @@
                 throw new System.Exception($"Atlas {randomAtlas} has no sprites.");
             }
 
-            Sprite[] sprites = new Sprite[randomAtlas.spriteCount];
+            sprites = new Sprite[randomAtlas.spriteCount];
             randomAtlas.GetSprites(sprites);
 
+            this.spriteAtlasCategoryToSprites.TryAdd(category, sprites);
+
+            allAtlasWithCategory.Release();
             this.spriteLoadingSemaphore.Release();
 
             return sprites;
@@ -92,7 +105,10 @@
             do
             {
                 category = Singleton.ChooseRandomCategory();
-                IReadOnlyList<Sprite> sprites = await Singleton.GetSpritesFromCategory(category);
+                Awaitable<IReadOnlyList<Sprite>> spriteAwaitable = Singleton.GetSpritesFromCategory(category);
+
+                IReadOnlyList<Sprite> sprites = await spriteAwaitable;
+
                 sprite = sprites[Random.Range(0, sprites.Count)];
                 unique = true;
 

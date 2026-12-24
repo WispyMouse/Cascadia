@@ -100,7 +100,7 @@
                 return;
             }
 
-            await Addressables.InitializeAsync().Task;
+            await Addressables.InitializeAsync().ToAwaitable();
 
             // Ensure there are at least enough players to fill out a minimum game
             for (int ii = this.players.Count; ii < BoardState.MINIMUMPLAYERS; ii++)

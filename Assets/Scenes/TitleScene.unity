@@ -3340,6 +3340,54 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: challenges.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 340b0a7bf86653c4e99dcfeb602ad974, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c6b4c0e694af969418ab1ffbdcb077e0, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 689c5bac2398f064a8bdb54532d88815, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 90e9811f725e49041bf8af8059625d39, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cd0e170ff31c0cb4888cc45ef14e4af3, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 31d7881e2ffb04340b2f71143fb01b55, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: eb14ee1a5f4f50f43a859ac42b84b4ac, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7a0af95ac1512f34cb64b9e7c48ab30b, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a3d7bc11bcab0b744a9dacf411b9e4d6, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 273900b8487352948a18e47490b3f20a, type: 2}
+    - target: {fileID: 6913021493657402149, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
+      propertyPath: 'challenges.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4c3aa9bcbacecd44695bc99f46ae34a4, type: 2}
     - target: {fileID: 7103920041209568188, guid: fb641175bd69b5d4a92847ed0a9adf20, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1

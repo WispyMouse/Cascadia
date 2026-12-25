@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e826adaef43454d8ebcd3364306299, type: 3}
+  m_Name: Wheel Spokes
+  m_EditorClassIdentifier: Cascadia.Unity::Cascadia.Unity.CustomMapChallengeDefinition
+  Identifier: wheelspokes
+  ChallengeName: Wheel Spokes
+  AICores:
+  - {fileID: 11400000, guid: 705d14de934870d4fb0c437448a61f92, type: 2}
+  AISprites:
+  - {fileID: 4932725510360590642, guid: 11834151a7fc57f4aa2813218debc0fc, type: 3}
+  AINames:
+  - Intermediate Asterisk
+  Width: 5
+  Height: 5
+  StallTurn: 0
+  ForceOrderlyTurnRaw: 0
+  Coordinates:
+  - X: 0
+    Y: 1
+  - X: 0
+    Y: 2
+  - X: 0
+    Y: 3
+  - X: 4
+    Y: 1
+  - X: 4
+    Y: 2
+  - X: 4
+    Y: 3
+  - X: 1
+    Y: 0
+  - X: 2
+    Y: 0
+  - X: 3
+    Y: 0
+  - X: 1
+    Y: 2
+  - X: 2
+    Y: 2
+  - X: 3
+    Y: 2
+  - X: 2
+    Y: 1
+  - X: 2
+    Y: 3
+  - X: 1
+    Y: 4
+  - X: 2
+    Y: 4
+  - X: 3
+    Y: 4

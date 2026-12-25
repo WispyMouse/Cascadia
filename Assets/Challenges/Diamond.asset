@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e826adaef43454d8ebcd3364306299, type: 3}
+  m_Name: Diamond
+  m_EditorClassIdentifier: Cascadia.Unity::Cascadia.Unity.CustomMapChallengeDefinition
+  Identifier: diamond
+  ChallengeName: Diamond
+  AICores:
+  - {fileID: 11400000, guid: 705d14de934870d4fb0c437448a61f92, type: 2}
+  AISprites:
+  - {fileID: -2578528409823065137, guid: fe5831bd6e984f5438fcc045ac8359c3, type: 3}
+  AINames:
+  - Intermediate Diamond
+  Width: 8
+  Height: 8
+  StallTurn: 0
+  ForceOrderlyTurnRaw: 0
+  Coordinates:
+  - X: 2
+    Y: 5
+  - X: 3
+    Y: 5
+  - X: 1
+    Y: 4
+  - X: 0
+    Y: 3
+  - X: 3
+    Y: 0
+  - X: 4
+    Y: 1
+  - X: 5
+    Y: 2
+  - X: 5
+    Y: 3
+  - X: 4
+    Y: 4
+  - X: 3
+    Y: 4
+  - X: 2
+    Y: 4
+  - X: 1
+    Y: 3
+  - X: 1
+    Y: 2
+  - X: 2
+    Y: 2
+  - X: 2
+    Y: 3
+  - X: 3
+    Y: 3
+  - X: 4
+    Y: 3
+  - X: 4
+    Y: 2
+  - X: 3
+    Y: 2
+  - X: 3
+    Y: 1
+  - X: 2
+    Y: 1
+  - X: 4
+    Y: 0
+  - X: 7
+    Y: 3
+  - X: 7
+    Y: 4
+  - X: 0
+    Y: 4
+  - X: 3
+    Y: 7
+  - X: 4
+    Y: 7
+  - X: 1
+    Y: 5
+  - X: 3
+    Y: 6
+  - X: 2
+    Y: 6
+  - X: 5
+    Y: 6
+  - X: 4
+    Y: 5
+  - X: 4
+    Y: 6
+  - X: 6
+    Y: 5
+  - X: 5
+    Y: 5
+  - X: 6
+    Y: 4
+  - X: 5
+    Y: 4
+  - X: 6
+    Y: 3
+  - X: 6
+    Y: 2
+  - X: 5
+    Y: 1

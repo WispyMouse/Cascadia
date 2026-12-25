@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e826adaef43454d8ebcd3364306299, type: 3}
+  m_Name: Two Worlds
+  m_EditorClassIdentifier: Cascadia.Unity::Cascadia.Unity.CustomMapChallengeDefinition
+  Identifier: twoworlds
+  ChallengeName: Two Worlds
+  AICores:
+  - {fileID: 11400000, guid: 1fa4f5e37ee0f9147b39e97cf7d1faa3, type: 2}
+  - {fileID: 11400000, guid: 6f2ebc54e56191d4cafaa35288ab903a, type: 2}
+  AISprites:
+  - {fileID: 6937817954938267909, guid: 2dfa373e9794ece4081f5e23a24a0438, type: 3}
+  - {fileID: 511431682034995651, guid: bce915a5c3b109f42874c9d6173e110c, type: 3}
+  AINames:
+  - Defensive 2
+  - Interactive World
+  Width: 6
+  Height: 9
+  StallTurn: 5
+  ForceOrderlyTurnRaw: 1
+  Coordinates:
+  - X: 0
+    Y: 8
+  - X: 5
+    Y: 8
+  - X: 4
+    Y: 8
+  - X: 3
+    Y: 8
+  - X: 1
+    Y: 8
+  - X: 2
+    Y: 8
+  - X: 0
+    Y: 0
+  - X: 0
+    Y: 1
+  - X: 1
+    Y: 1
+  - X: 1
+    Y: 0
+  - X: 2
+    Y: 0
+  - X: 2
+    Y: 1
+  - X: 4
+    Y: 1
+  - X: 3
+    Y: 0
+  - X: 3
+    Y: 1
+  - X: 4
+    Y: 0
+  - X: 5
+    Y: 0
+  - X: 5
+    Y: 1
+  - X: 5
+    Y: 2
+  - X: 4
+    Y: 2
+  - X: 3
+    Y: 2
+  - X: 2
+    Y: 2
+  - X: 1
+    Y: 2
+  - X: 0
+    Y: 2
+  - X: 0
+    Y: 7
+  - X: 1
+    Y: 7
+  - X: 2
+    Y: 7
+  - X: 3
+    Y: 7
+  - X: 5
+    Y: 7
+  - X: 4
+    Y: 7
+  - X: 5
+    Y: 6
+  - X: 4
+    Y: 6
+  - X: 2
+    Y: 6
+  - X: 3
+    Y: 6
+  - X: 1
+    Y: 6
+  - X: 0
+    Y: 6
+  - X: 0
+    Y: 3
+  - X: 1
+    Y: 3
+  - X: 2
+    Y: 3
+  - X: 3
+    Y: 3
+  - X: 4
+    Y: 3
+  - X: 5
+    Y: 3
+  - X: 0
+    Y: 5
+  - X: 1
+    Y: 5
+  - X: 2
+    Y: 5
+  - X: 3
+    Y: 5
+  - X: 4
+    Y: 5
+  - X: 5
+    Y: 5

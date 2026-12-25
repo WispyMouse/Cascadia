@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e826adaef43454d8ebcd3364306299, type: 3}
+  m_Name: Four Point Star
+  m_EditorClassIdentifier: Cascadia.Unity::Cascadia.Unity.CustomMapChallengeDefinition
+  Identifier: fourpointstar
+  ChallengeName: Found Point Star
+  AICores:
+  - {fileID: 11400000, guid: 705d14de934870d4fb0c437448a61f92, type: 2}
+  - {fileID: 11400000, guid: 6c7f2627ff412084fa40009fa8559dc6, type: 2}
+  - {fileID: 11400000, guid: 1fa4f5e37ee0f9147b39e97cf7d1faa3, type: 2}
+  AISprites:
+  - {fileID: 3873087697204469031, guid: 9a37b24a9b1bd484e8a7aa4d5e5c3236, type: 3}
+  - {fileID: -4656658513182322354, guid: 310a895ac8331044ba8a0da37dcc6752, type: 3}
+  - {fileID: -966466702988171720, guid: da3cb488a9f01314eaea0041e9a7ae99, type: 3}
+  AINames:
+  - Intermediate Spider
+  - Beginner Bee
+  - Defensive Web
+  Width: 8
+  Height: 8
+  StallTurn: 0
+  ForceOrderlyTurnRaw: 0
+  Coordinates:
+  - X: 0
+    Y: 7
+  - X: 0
+    Y: 0
+  - X: 7
+    Y: 0
+  - X: 7
+    Y: 7
+  - X: 6
+    Y: 6
+  - X: 1
+    Y: 6
+  - X: 1
+    Y: 1
+  - X: 6
+    Y: 1
+  - X: 2
+    Y: 2
+  - X: 2
+    Y: 4
+  - X: 2
+    Y: 5
+  - X: 5
+    Y: 5
+  - X: 3
+    Y: 5
+  - X: 4
+    Y: 5
+  - X: 5
+    Y: 4
+  - X: 5
+    Y: 3
+  - X: 5
+    Y: 2
+  - X: 4
+    Y: 2
+  - X: 3
+    Y: 2
+  - X: 3
+    Y: 3
+  - X: 3
+    Y: 4
+  - X: 4
+    Y: 4
+  - X: 4
+    Y: 3
+  - X: 2
+    Y: 3
